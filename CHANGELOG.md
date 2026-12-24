@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [b53bd04] - 2026-12-24 22:51:20 IST
+
+- **Progression**: `3d03f1f` --> `b05abf9` --> `b53bd04`
+- **Old Commit Hash**: `3d03f1f`
+- **New Commit Hash**: `b53bd04`
+- **Timestamp (IST)**: `2026-12-24 22:51:20 IST`
+- **Commit Message**: `fix(phase-1): resolve TS5090 path alias and clean up tsconfig.json`
+
+### Progression Summary
+Updated Source-Code/tsconfig.json to use relative path mapping ("@/*": ["./src/*"]) without relying on deprecated baseUrl.
+Removed the trailing comma after the include array so the file parses cleanly as strict JSON.
+Kept strict TypeScript flags and the exclude list (node_modules, dist, web-build, coverage).
+Verified with JSON.parse, tsc --noEmit (0 errors), ESLint (0 errors), and Jest (2/2 suites, 6/6 tests passing).
+
+### Keylogger Report
+The newest local log file in setup/keylogger/Windows/logs/ remains 2026-12-24__22-17-37.log (81 bytes, last written at 22:17:37 IST).
+No new keylogger output was written for this tsconfig.json check and fix session.
+No log contents were copied or fabricated; local .log files remain excluded from Git via .gitignore.
+
+---
+
 ## [3d03f1f] - 2026-12-24 22:38:11 IST
 
 - **Progression**: `0bc95d4` --> `3d03f1f`
