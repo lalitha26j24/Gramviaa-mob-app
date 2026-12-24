@@ -1,36 +1,66 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import { StyleSheet, View } from 'react-native';
 
-import { theme } from '@/theme';
+import { IconName } from '@/components/AppButton';
+import { AppCard } from '@/components/AppCard';
+import { AppText } from '@/components/AppText';
+import { useTheme } from '@/theme';
 
 interface InfoCardProps {
   title: string;
   description: string;
+  icon?: IconName;
+  onPress?: () => void;
 }
 
-export function InfoCard({ title, description }: InfoCardProps) {
+export function InfoCard({ title, description, icon, onPress }: InfoCardProps) {
+  const { theme } = useTheme();
+
   return (
-    <View style={styles.card} accessible accessibilityRole="summary">
-      <Text style={styles.title}>{title}</Text>
-      <Text style={styles.description}>{description}</Text>
-    </View>
+    <AppCard variant="elevated" onPress={onPress} accessibilityLabel={title}>
+      <View style={styles.row}>
+        {icon ? (
+          <View
+            style={[
+              styles.iconBox,
+              {
+                backgroundColor: theme.colors.primarySoft,
+                borderRadius: theme.radii.md,
+                borderColor: theme.colors.primary,
+                borderWidth: theme.isHighContrast ? 2 : 0,
+              },
+            ]}
+          >
+            <Ionicons name={icon} size={22} color={theme.colors.primary} />
+          </View>
+        ) : null}
+        <View style={styles.textBlock}>
+          <AppText variant="h3" color="brand">
+            {title}
+          </AppText>
+          <AppText variant="body" color="secondary">
+            {description}
+          </AppText>
+        </View>
+      </View>
+    </AppCard>
   );
 }
 
 const styles = StyleSheet.create({
-  card: {
-    backgroundColor: theme.colors.surface,
-    borderRadius: theme.radii.md,
-    borderWidth: 1,
-    borderColor: theme.colors.border,
-    padding: theme.spacing.md,
-    gap: theme.spacing.xs,
+  row: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: 12,
   },
-  title: {
-    ...theme.typography.cardTitle,
-    color: theme.colors.primary,
+  iconBox: {
+    width: 44,
+    height: 44,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
-  description: {
-    ...theme.typography.body,
-    color: theme.colors.textSecondary,
+  textBlock: {
+    flex: 1,
+    gap: 4,
   },
 });

@@ -7,10 +7,17 @@
     "scheme": "gramvia",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
+    "icon": "./src/assets/icon.png",
+    "splash": {
+      "image": "./src/assets/splash.png",
+      "resizeMode": "cover",
+      "backgroundColor": "#14532D"
+    },
     "android": {
       "package": "com.gramvia.app",
       "versionCode": 1,
       "adaptiveIcon": {
+        "foregroundImage": "./src/assets/adaptive-icon.png",
         "backgroundColor": "#14532D"
       },
       "permissions": []
@@ -21,13 +28,22 @@
     },
     "web": {
       "bundler": "metro",
-      "output": "static"
+      "output": "static",
+      "favicon": "./src/assets/icon.png"
     },
     "plugins": [
       [
         "expo-router",
         {
           "root": "./src/app"
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "image": "./src/assets/splash.png",
+          "resizeMode": "cover",
+          "backgroundColor": "#14532D"
         }
       ]
     ],
