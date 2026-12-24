@@ -14,3 +14,38 @@ jest.mock('@expo/vector-icons', () => {
     Ionicons: MockIcon,
   };
 });
+
+jest.mock('@react-native-async-storage/async-storage', () => {
+  const store = new Map<string, string>();
+  return {
+    __esModule: true,
+    default: {
+      getItem: jest.fn(async (key: string) => store.get(key) ?? null),
+      setItem: jest.fn(async (key: string, value: string) => {
+        store.set(key, value);
+      }),
+      removeItem: jest.fn(async (key: string) => {
+        store.delete(key);
+      }),
+      clear: jest.fn(async () => {
+        store.clear();
+      }),
+    },
+  };
+});
+
+jest.mock('expo-router', () => ({
+  useRouter: () => ({
+    push: jest.fn(),
+    replace: jest.fn(),
+    navigate: jest.fn(),
+    back: jest.fn(),
+  }),
+  Redirect: () => null,
+  Stack: Object.assign(({ children }: { children?: React.ReactNode }) => children ?? null, {
+    Screen: () => null,
+  }),
+  Tabs: Object.assign(({ children }: { children?: React.ReactNode }) => children ?? null, {
+    Screen: () => null,
+  }),
+}));

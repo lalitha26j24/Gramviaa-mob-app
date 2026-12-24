@@ -8,6 +8,7 @@ import { TOUCH_TARGET_MIN, useTheme } from '@/theme';
 export interface BottomNavItem {
   key: string;
   label: string;
+  accessibilityLabel?: string;
   icon: IconName;
   activeIcon?: IconName;
   badgeCount?: number;
@@ -21,6 +22,7 @@ export interface BottomNavigationProps {
 
 export function BottomNavigation({ items, activeKey, onSelect }: BottomNavigationProps) {
   const { theme } = useTheme();
+  const isDense = items.length >= 6;
 
   return (
     <View
@@ -31,8 +33,8 @@ export function BottomNavigation({ items, activeKey, onSelect }: BottomNavigatio
           backgroundColor: theme.colors.surfaceElevated,
           borderTopColor: theme.colors.border,
           borderTopWidth: theme.borderWidth,
-          paddingVertical: theme.spacing.sm,
-          paddingHorizontal: theme.spacing.sm,
+          paddingVertical: theme.spacing.xs,
+          paddingHorizontal: isDense ? 2 : theme.spacing.sm,
         },
         theme.shadows.md,
       ]}
@@ -47,7 +49,7 @@ export function BottomNavigation({ items, activeKey, onSelect }: BottomNavigatio
             key={item.key}
             onPress={() => onSelect(item.key)}
             accessibilityRole="tab"
-            accessibilityLabel={item.label}
+            accessibilityLabel={item.accessibilityLabel ?? item.label}
             accessibilityState={{ selected: isActive }}
             style={styles.tab}
           >
@@ -55,6 +57,7 @@ export function BottomNavigation({ items, activeKey, onSelect }: BottomNavigatio
               style={[
                 styles.iconPill,
                 {
+                  paddingHorizontal: isDense ? 8 : 14,
                   backgroundColor: isActive ? theme.colors.primarySoft : 'transparent',
                   borderRadius: theme.radii.pill,
                   borderColor:
@@ -63,7 +66,7 @@ export function BottomNavigation({ items, activeKey, onSelect }: BottomNavigatio
                 },
               ]}
             >
-              <Ionicons name={iconName} size={22} color={color} />
+              <Ionicons name={iconName} size={isDense ? 20 : 22} color={color} />
               {item.badgeCount && item.badgeCount > 0 ? (
                 <View style={[styles.badge, { backgroundColor: theme.colors.error }]}>
                   <AppText variant="overline" color="inverse">
@@ -76,6 +79,8 @@ export function BottomNavigation({ items, activeKey, onSelect }: BottomNavigatio
               variant="caption"
               style={{
                 color,
+                fontSize: isDense ? 10 : theme.scaleFont(12),
+                lineHeight: isDense ? 13 : theme.scaleLineHeight(16),
                 fontWeight: isActive ? '700' : '500',
               }}
               numberOfLines={1}
@@ -103,7 +108,6 @@ const styles = StyleSheet.create({
     gap: 2,
   },
   iconPill: {
-    paddingHorizontal: 14,
     paddingVertical: 4,
     alignItems: 'center',
     justifyContent: 'center',

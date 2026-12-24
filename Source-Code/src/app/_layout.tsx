@@ -4,13 +4,14 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import { AppProvider } from '@/store/AppContext';
 import { ThemeProvider, useTheme } from '@/theme';
 
 SplashScreen.preventAutoHideAsync().catch(() => {
   // Ignore when splash screen is unavailable (e.g., web or test environments).
 });
 
-function ThemedStack() {
+function ThemedRoot() {
   const { theme } = useTheme();
 
   useEffect(() => {
@@ -29,7 +30,10 @@ function ThemedStack() {
             backgroundColor: theme.colors.background,
           },
         }}
-      />
+      >
+        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+        <Stack.Screen name="onboarding" options={{ headerShown: false }} />
+      </Stack>
     </>
   );
 }
@@ -38,7 +42,9 @@ export default function RootLayout() {
   return (
     <SafeAreaProvider>
       <ThemeProvider>
-        <ThemedStack />
+        <AppProvider>
+          <ThemedRoot />
+        </AppProvider>
       </ThemeProvider>
     </SafeAreaProvider>
   );

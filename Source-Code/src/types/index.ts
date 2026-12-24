@@ -20,3 +20,77 @@ export interface AsyncState<T> {
   data?: T;
   errorMessage?: string;
 }
+
+export type MainTabKey = 'home' | 'services' | 'assistant' | 'report' | 'activity' | 'profile';
+
+export type LocalBodyType =
+  'Village Panchayat' | 'Town Panchayat' | 'Municipality' | 'Municipal Corporation';
+
+export interface LocalBodyOption {
+  id: string;
+  name: string;
+  type: LocalBodyType;
+}
+
+export interface DistrictOption {
+  id: string;
+  name: string;
+  localBodies: LocalBodyOption[];
+}
+
+export interface StateOption {
+  id: string;
+  name: string;
+  supported: boolean;
+  note?: string;
+  districts: DistrictOption[];
+}
+
+export interface SelectedLocation {
+  stateId: string;
+  stateName: string;
+  districtId: string;
+  districtName: string;
+  localBodyId: string;
+  localBodyName: string;
+  localBodyType: LocalBodyType;
+}
+
+export type AccountMode = 'guest' | 'registered';
+
+export interface UserProfile {
+  fullName: string;
+  contact?: string;
+  preferredVillageNote?: string;
+  registeredAt: string;
+}
+
+export interface FamilyAssistanceState {
+  enabled: boolean;
+  assistingLabel: string;
+}
+
+export type IssueCategory =
+  'drinking_water' | 'streetlights' | 'roads' | 'drainage' | 'sanitation' | 'other';
+
+export interface IssueDraft {
+  id: string;
+  category: IssueCategory;
+  title: string;
+  description: string;
+  locationLabel: string;
+  createdAt: string;
+  status: 'draft_local';
+}
+
+export interface ServiceGuidePreview {
+  id: string;
+  title: string;
+  category: string;
+  summary: string;
+  documents: string[];
+  office: string;
+  officialPortalLabel: string;
+  officialPortalUrl: string;
+  lastVerifiedDate: string;
+}
