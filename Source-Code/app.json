@@ -1,0 +1,43 @@
+{
+  "expo": {
+    "name": "Gramvia",
+    "slug": "gramvia",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "gramvia",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "android": {
+      "package": "com.gramvia.app",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "backgroundColor": "#14532D"
+      },
+      "permissions": []
+    },
+    "ios": {
+      "bundleIdentifier": "com.gramvia.app",
+      "supportsTablet": true
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static"
+    },
+    "plugins": [
+      [
+        "expo-router",
+        {
+          "root": "./src/app"
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "tagline": "Your Village. Your Rights. Your Digital Guide.",
+      "geographicFocus": "Tamil Nadu, India",
+      "disclaimer": "Gramvia is a citizen guidance and assistance platform, not a replacement for official government portals."
+    }
+  }
+}
