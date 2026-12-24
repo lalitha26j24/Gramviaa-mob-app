@@ -19,7 +19,7 @@ describe('HomeScreen Phase 3', () => {
     expect(screen.getByText(APP_CONFIG.tagline)).toBeTruthy();
     expect(screen.getByText('Guest Access')).toBeTruthy();
     expect(screen.getByText('Selected Local Body')).toBeTruthy();
-    expect(screen.getByText('Services')).toBeTruthy();
+    expect(screen.getByText('Services (15)')).toBeTruthy();
     expect(screen.getByText('AI Assistant')).toBeTruthy();
     expect(screen.getByText('Report Issues')).toBeTruthy();
     expect(screen.getByText('My Activity (0)')).toBeTruthy();

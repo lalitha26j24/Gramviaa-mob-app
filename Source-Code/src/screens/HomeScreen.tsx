@@ -15,6 +15,7 @@ import {
 } from '@/components';
 import { FamilyAssistanceBanner } from '@/components/FamilyAssistanceBanner';
 import { APP_CONFIG } from '@/constants/appConfig';
+import { PANCHAYAT_KNOWLEDGE_BASE } from '@/data/panchayatKnowledge';
 import { useResponsive } from '@/hooks/useResponsive';
 import { useApp } from '@/store/AppContext';
 import { useTheme } from '@/theme';
@@ -39,7 +40,7 @@ export function HomeScreen() {
   const quickActions = [
     {
       id: 'services',
-      title: t.nav.services,
+      title: `${t.nav.services} (${PANCHAYAT_KNOWLEDGE_BASE.length})`,
       description: t.home.servicesCardDesc,
       icon: 'documents-outline' as const,
       route: '/services' as const,

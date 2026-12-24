@@ -57,11 +57,11 @@ describe('Phase 3 navigation, onboarding, and profile flows', () => {
 
   it('allows guest access to Services, AI Assistant, and saving local drafts in Report Issues', async () => {
     await render(wrap(<ServicesScreen />));
-    expect(screen.getByText('Guest Access Enabled')).toBeTruthy();
-    expect(screen.getByText('Community Certificate Guidance')).toBeTruthy();
+    expect(screen.getByText('Guest Access & Source Verification')).toBeTruthy();
+    expect(screen.getByText('Gram Sabha and Citizen Participation')).toBeTruthy();
 
-    await fireEvent.changeText(screen.getByLabelText('Search Services'), 'Gram Sabha');
-    expect(screen.getByText('Gram Sabha Participation Guide')).toBeTruthy();
+    await fireEvent.changeText(screen.getByLabelText('Search Panchayat Guides'), 'MGNREGA');
+    expect(screen.getByText('MGNREGA Rural Employment')).toBeTruthy();
 
     await render(wrap(<AssistantScreen />));
     expect(screen.getByText('Honest Assistant Status')).toBeTruthy();

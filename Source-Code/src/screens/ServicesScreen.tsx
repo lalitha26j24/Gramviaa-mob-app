@@ -3,44 +3,48 @@ import { StyleSheet, View } from 'react-native';
 
 import {
   AppButton,
-  AppCard,
   AppHeader,
   AppInput,
-  AppText,
   EmptyState,
   InfoCallout,
   ScreenContainer,
   SectionHeader,
-  StatusBadge,
 } from '@/components';
 import { FamilyAssistanceBanner } from '@/components/FamilyAssistanceBanner';
-import { SERVICE_GUIDES } from '@/data/services';
+import { KnowledgeGuideCard } from '@/components/KnowledgeGuideCard';
+import { PANCHAYAT_KNOWLEDGE_BASE } from '@/data/panchayatKnowledge';
 import { useApp } from '@/store/AppContext';
+import { KnowledgeCategory } from '@/types/knowledge';
+import {
+  filterKnowledgeEntries,
+  KNOWLEDGE_CATEGORY_LABELS,
+  validateKnowledgeDatabase,
+} from '@/utils/knowledgeValidation';
 
-const CATEGORIES = ['All', 'Certificates', 'Panchayat', 'Panchayat Records'];
+const CATEGORY_KEYS: (KnowledgeCategory | 'all')[] = [
+  'all',
+  'participation_rights',
+  'certificates_taxes',
+  'basic_services',
+  'schemes_planning',
+  'complaints',
+];
 
 export function ServicesScreen() {
   const { location, t } = useApp();
   const [query, setQuery] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState('All');
+  const [selectedCategory, setSelectedCategory] = useState<KnowledgeCategory | 'all'>('all');
 
-  const filtered = useMemo(() => {
-    const normalized = query.trim().toLowerCase();
-    return SERVICE_GUIDES.filter((guide) => {
-      const matchCategory = selectedCategory === 'All' || guide.category === selectedCategory;
-      const matchQuery =
-        !normalized ||
-        guide.title.toLowerCase().includes(normalized) ||
-        guide.summary.toLowerCase().includes(normalized) ||
-        guide.documents.some((doc) => doc.toLowerCase().includes(normalized));
-      return matchCategory && matchQuery;
-    });
-  }, [query, selectedCategory]);
+  const validation = useMemo(() => validateKnowledgeDatabase(PANCHAYAT_KNOWLEDGE_BASE), []);
+  const filtered = useMemo(
+    () => filterKnowledgeEntries(PANCHAYAT_KNOWLEDGE_BASE, query, selectedCategory),
+    [query, selectedCategory],
+  );
 
   const header = (
     <AppHeader
       title={t.nav.services}
-      subtitle={`Guidance for ${location.localBodyName}, ${location.districtName}`}
+      subtitle={`${PANCHAYAT_KNOWLEDGE_BASE.length} Panchayat Guides • ${location.localBodyName}`}
     />
   );
 
@@ -49,14 +53,14 @@ export function ServicesScreen() {
       <FamilyAssistanceBanner />
 
       <InfoCallout
-        variant="guidance"
-        title="Guest Access Enabled"
-        message="Essential document checklists and portal links are available without creating an account. Full verified scheme & service datasets arrive in dedicated upcoming phases."
+        variant={validation.valid ? 'official' : 'warning'}
+        title="Guest Access & Source Verification"
+        message={`All ${validation.totalCount} Panchayat knowledge guides are available offline without registration. Fees and timelines marked "Confirm Locally" are never fabricated and should be verified on the official portal.`}
       />
 
       <AppInput
-        label="Search Services"
-        placeholder="e.g., Community, Income, Gram Sabha"
+        label="Search Panchayat Guides"
+        placeholder="e.g., Gram Sabha, MGNREGA, Property Tax, Water"
         value={query}
         onChangeText={setQuery}
         leftIcon="search-outline"
@@ -66,10 +70,10 @@ export function ServicesScreen() {
       />
 
       <View style={styles.chipRow}>
-        {CATEGORIES.map((category) => (
+        {CATEGORY_KEYS.map((category) => (
           <AppButton
             key={category}
-            label={category}
+            label={KNOWLEDGE_CATEGORY_LABELS[category]}
             size="sm"
             variant={selectedCategory === category ? 'primary' : 'outline'}
             onPress={() => setSelectedCategory(category)}
@@ -78,52 +82,24 @@ export function ServicesScreen() {
       </View>
 
       <SectionHeader
-        title="Essential Service Guides"
-        subtitle={`${filtered.length} guide${filtered.length === 1 ? '' : 's'} shown`}
+        title="Panchayat Knowledge Database"
+        subtitle={`${filtered.length} of ${PANCHAYAT_KNOWLEDGE_BASE.length} guide${filtered.length === 1 ? '' : 's'} shown`}
       />
 
       {filtered.length === 0 ? (
         <EmptyState
-          title="No matching service guides"
+          title="No matching knowledge guides"
           description="Try a simpler keyword or reset the category filter."
           actionLabel="Clear Filters"
           onActionPress={() => {
             setQuery('');
-            setSelectedCategory('All');
+            setSelectedCategory('all');
           }}
         />
       ) : (
         <View style={styles.list}>
-          {filtered.map((guide) => (
-            <AppCard key={guide.id} variant="elevated">
-              <View style={styles.badgeRow}>
-                <StatusBadge label={guide.category} variant="info" />
-                <StatusBadge label="General Guidance" variant="guidance" />
-              </View>
-              <AppText variant="h3" color="brand">
-                {guide.title}
-              </AppText>
-              <AppText variant="body" color="secondary">
-                {guide.summary}
-              </AppText>
-              <View style={styles.docList}>
-                <AppText variant="label" color="primary">
-                  Commonly Requested Documents:
-                </AppText>
-                {guide.documents.map((doc) => (
-                  <AppText key={doc} variant="caption" color="secondary">
-                    • {doc}
-                  </AppText>
-                ))}
-              </View>
-              <AppText variant="caption" color="muted">
-                Office: {guide.office}
-              </AppText>
-              <AppText variant="caption" color="muted">
-                Official Portal: {guide.officialPortalLabel} ({guide.officialPortalUrl}) • Verified:{' '}
-                {guide.lastVerifiedDate}
-              </AppText>
-            </AppCard>
+          {filtered.map((entry) => (
+            <KnowledgeGuideCard key={entry.id} entry={entry} />
           ))}
         </View>
       )}
@@ -139,13 +115,5 @@ const styles = StyleSheet.create({
   },
   list: {
     gap: 12,
-  },
-  badgeRow: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 8,
-  },
-  docList: {
-    gap: 3,
   },
 });
