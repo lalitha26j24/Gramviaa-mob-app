@@ -304,6 +304,14 @@ export function ProfileScreen() {
       />
 
       <AppButton
+        label="Open Admin Dashboard"
+        variant="outline"
+        leftIcon="shield-checkmark-outline"
+        onPress={() => router.push('/admin')}
+        fullWidth
+      />
+
+      <AppButton
         label={t.profile.replayOnboarding}
         variant="outline"
         leftIcon="refresh-outline"

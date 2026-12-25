@@ -1,4 +1,5 @@
 export { AccessibilityPerformanceScreen } from '@/screens/AccessibilityPerformanceScreen';
+export { AdminDashboardScreen } from '@/screens/AdminDashboardScreen';
 export { ApplicationPreparationScreen } from '@/screens/ApplicationPreparationScreen';
 export { AssistantScreen } from '@/screens/AssistantScreen';
 export { DocumentReadinessScreen } from '@/screens/DocumentReadinessScreen';
