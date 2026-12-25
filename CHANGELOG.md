@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [44169c3] - 2026-12-25 18:22:12 IST
+
+- **Progression**: `66629e7` --> `41c6e75` --> `44169c3`
+- **Old Commit Hash**: `66629e7`
+- **New Commit Hash**: `44169c3`
+- **Timestamp (IST)**: `2026-12-25 18:22:12 IST`
+- **Commit Message**: `feat(phase-17): add government office finder with maps, directions, and verified links`
+
+### Progression Summary
+Added Phase 17 Government Office Finder (/offices) covering Panchayat Offices, BDO Offices, District Collectorates, and e-Sevai centres across Tamil Nadu districts plus the statewide e-Sevai locator.
+Supports keyword search, office-type and district filters, optional GPS-anchored origin (expo-location permission requested on tap), Google Maps search and directions links, official *.nic.in/*.tn.gov.in portals, and TN CM Helpline (1100) tel: dialer.
+Marks street addresses/landlines that cannot be live-verified as "Confirm Locally" instead of fabricating details, displaying sourceLabel and lastVerifiedDate on every entry.
+Verified with tsc --noEmit (0 errors), ESLint (0 errors, 0 warnings), Prettier (pass), Expo config (exit 0), and Jest (19/19 suites, 68/68 tests passing).
+
+### Keylogger Report
+The newest file in setup/keylogger/Windows/logs/ remains 2026-12-25__18-08-15.log (69 bytes, last written at 18:08:16 IST).
+No new keylogger output was written during this Phase 17 office finder session.
+No log contents were copied or fabricated; local .log files remain excluded from Git via .gitignore.
+
+---
+
 ## [66629e7] - 2026-12-25 18:13:24 IST
 
 - **Progression**: `16fc45a` --> `313be27` --> `66629e7`
