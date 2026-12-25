@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [16fc45a] - 2026-12-25 18:03:10 IST
+
+- **Progression**: `fb01113` --> `9c034db` --> `16fc45a`
+- **Old Commit Hash**: `fb01113`
+- **New Commit Hash**: `16fc45a`
+- **Timestamp (IST)**: `2026-12-25 18:03:10 IST`
+- **Commit Message**: `feat(phase-15): upgrade village issue reporting with photos, GPS, and reference IDs`
+
+### Progression Summary
+Upgraded Phase 15 Village Issue Reporting with all 6 requested categories (Roads, Water, Drainage, Streetlights, Garbage, Infrastructure, plus Other), up to 3 camera/gallery photo attachments, and optional foreground GPS coordinates via expo-location.
+Added unmistakable local draft reference IDs (GV-DRF-<CODE>-YYYYMMDD-XXXX) stored in AppContext and displayed with photo thumbnails and coordinates inside MyActivityScreen.
+Requests camera, gallery, and foreground location permissions strictly on user tap, and links directly to PDF complaint letter export and official Tamil Nadu portals (TN CM Helpline, TN RD&PR).
+Verified with tsc --noEmit (0 errors), ESLint (0 errors, 0 warnings), Prettier (pass), Expo config (exit 0), and Jest (17/17 suites, 60/60 tests passing).
+
+### Keylogger Report
+The newest file in setup/keylogger/Windows/logs/ remains 2026-12-25__17-02-07.log (9 bytes, last written at 17:02:08 IST).
+No new keylogger output was written during this Phase 15 issue reporting session.
+No log contents were copied or fabricated; local .log files remain excluded from Git via .gitignore.
+
+---
+
 ## [fb01113] - 2026-12-25 17:55:10 IST
 
 - **Progression**: `9013763` --> `c559d38` --> `fb01113`
