@@ -45,6 +45,7 @@ function ThemedRoot() {
         <Stack.Screen name="offline-family" options={{ headerShown: false }} />
         <Stack.Screen name="accessibility" options={{ headerShown: false }} />
         <Stack.Screen name="admin" options={{ headerShown: false }} />
+        <Stack.Screen name="integrations" options={{ headerShown: false }} />
       </Stack>
     </>
   );

@@ -5,6 +5,7 @@ export { AssistantScreen } from '@/screens/AssistantScreen';
 export { DocumentReadinessScreen } from '@/screens/DocumentReadinessScreen';
 export { DocumentScannerScreen } from '@/screens/DocumentScannerScreen';
 export { HomeScreen } from '@/screens/HomeScreen';
+export { IntegrationsHubScreen } from '@/screens/IntegrationsHubScreen';
 export { InteractiveGuideScreen } from '@/screens/InteractiveGuideScreen';
 export { LearningAcademyScreen } from '@/screens/LearningAcademyScreen';
 export { MyActivityScreen } from '@/screens/MyActivityScreen';

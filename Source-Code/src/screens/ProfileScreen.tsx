@@ -312,6 +312,14 @@ export function ProfileScreen() {
       />
 
       <AppButton
+        label="Open Backend & Integrations"
+        variant="outline"
+        leftIcon="server-outline"
+        onPress={() => router.push('/integrations')}
+        fullWidth
+      />
+
+      <AppButton
         label={t.profile.replayOnboarding}
         variant="outline"
         leftIcon="refresh-outline"

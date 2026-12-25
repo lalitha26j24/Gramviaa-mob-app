@@ -20,4 +20,11 @@ module.exports = defineConfig([
       'prefer-const': 'error',
     },
   },
+  {
+    files: ['server/**/*.mjs'],
+    rules: {
+      'import/no-unresolved': 'off',
+      'no-console': 'off',
+    },
+  },
 ]);
