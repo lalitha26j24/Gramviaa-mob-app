@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [9a55cee] - 2026-12-25 18:29:11 IST
+
+- **Progression**: `44169c3` --> `3f02a2f` --> `9a55cee`
+- **Old Commit Hash**: `44169c3`
+- **New Commit Hash**: `9a55cee`
+- **Timestamp (IST)**: `2026-12-25 18:29:11 IST`
+- **Commit Message**: `feat(phase-18): add village development explorer and Gram Sabha companion`
+
+### Progression Summary
+Added Phase 18 Village Development Explorer (/development) featuring 7 verified official public transparency portals (GPDP, eGramSwaraj, TN RD&PR, MGNREGA, Jal Jeevan Mission, SBM-Gramin, and PMAY-G) with zero fabricated budgets or completion percentages.
+Added the interactive Gram Sabha Companion covering meeting awareness guidance, topic-tagged question preparation, and citizen suggestions persisted locally in AsyncStorage (gramvia_gram_sabha_notes_v1).
+Wired links from HomeScreen (Village Development Highlights) and ServicesScreen (Village Dev).
+Verified with tsc --noEmit (0 errors), ESLint (0 errors, 0 warnings), Prettier (pass), Expo config (exit 0), and Jest (20/20 suites, 71/71 tests passing).
+
+### Keylogger Report
+The newest file in setup/keylogger/Windows/logs/ remains 2026-12-25__18-08-15.log (69 bytes, last written at 18:08:16 IST).
+No new keylogger output was written during this Phase 18 development explorer session.
+No log contents were copied or fabricated; local .log files remain excluded from Git via .gitignore.
+
+---
+
 ## [44169c3] - 2026-12-25 18:22:12 IST
 
 - **Progression**: `66629e7` --> `41c6e75` --> `44169c3`
