@@ -55,12 +55,17 @@ export function HomeScreen() {
     router.push(route);
   };
 
-  const handleSelectSearchResult = (result: UniversalSearchResult) => {
+  const handleSelectSearchResult = (result: UniversalSearchResult & { guideId?: string }) => {
     recordLastActivity({
       label: result.title,
-      subtitle: `Opened from Universal Search (${result.typeLabel})`,
+      subtitle: `Opened from Smart Search (${result.typeLabel})`,
       route: result.route,
+      guideId: result.guideId,
     });
+    if (result.guideId) {
+      router.push(`/guides/${result.guideId}`);
+      return;
+    }
     router.push(result.route);
   };
 
