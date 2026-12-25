@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [dc4aa79] - 2026-12-25 21:27:20 IST
+
+- **Progression**: `72b3d72` --> `d9bf74a` --> `dc4aa79`
+- **Old Commit Hash**: `72b3d72`
+- **New Commit Hash**: `dc4aa79`
+- **Timestamp (IST)**: `2026-12-25 21:27:20 IST`
+- **Commit Message**: `feat(phase-22): add secure RBAC admin dashboard and server guards`
+
+### Progression Summary
+Added Phase 22 server RBAC modules under server/ (adminRoles.ts, rbacMiddleware.ts, adminController.ts, adminValidators.ts, adminRoutes.ts) enforcing 401/403/200 role permissions, HTTPS-only official URLs, and Aadhaar/OTP/banking rejection.
+Added mobile Admin Dashboard (/admin) with AdminDashboardTool, AdminDashboardScreen, adminService.ts, and src/types/admin.ts covering all 8 modules: Analytics, Guides, Schemes, Notices, Complaints Triage, Translations (EN/TA/HI), Content Verification, and User Feedback.
+Implemented honest HTTPS admin login (no stored passwords, no fake cloud sync) alongside an explicitly labeled Local Review Workspace (Local Review — Not Synced) persisted in AsyncStorage (gramvia_admin_workspace_v1).
+Verified with tsc --noEmit (0 errors), ESLint (0 errors, 0 warnings), Prettier (pass), Expo config (exit 0), and Jest (24/24 suites, 85/85 tests passing).
+
+### Keylogger Report
+The newest file in setup/keylogger/Windows/logs/ is 2026-12-25__21-13-36.log (105 bytes, last written at 21:13:36 IST).
+Because its timestamp predates the Phase 22 UI edits, fixes, and commit (21:27 IST), it does not record the full Phase 22 code written in this session.
+No log contents were copied or fabricated; local .log files remain excluded from Git via .gitignore.
+
+---
+
 ## [72b3d72] - 2026-12-25 20:25:24 IST
 
 - **Progression**: `f42ecdc` --> `36c3f07` --> `72b3d72`
