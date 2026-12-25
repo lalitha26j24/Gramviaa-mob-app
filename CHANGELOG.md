@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [f42ecdc] - 2026-12-25 20:14:24 IST
+
+- **Progression**: `5af42fe` --> `3de307e` --> `f42ecdc`
+- **Old Commit Hash**: `5af42fe`
+- **New Commit Hash**: `f42ecdc`
+- **Timestamp (IST)**: `2026-12-25 20:14:24 IST`
+- **Commit Message**: `feat(phase-20): add offline vault, sync queue, and separate family profiles`
+
+### Progression Summary
+Added Phase 20 Offline & Family Mode (/offline-family) with separate family member profiles (independent language, text scale, saved offline guides, and saved schemes), auto-activating Family Assistance Mode when assisting non-self members.
+Built the Offline Vault covering offline guides, bookmarked Central/TN schemes, live document checklist toggles, and offline draft complaints (GV-DRF-...).
+Implemented an honest local-first synchronization queue (offlineSyncService.ts) that only marks items synced when a real backend endpoint returns HTTP 2xx, never faking cloud sync.
+Verified with tsc --noEmit (0 errors), ESLint (0 errors, 0 warnings), Prettier (pass), Expo config (exit 0), and Jest (22/22 suites, 76/76 tests passing).
+
+### Keylogger Report
+The newest file in setup/keylogger/Windows/logs/ is 2026-12-25__20-06-54.log (5 bytes, last written at 20:06:56 IST).
+Because its timestamp predates the Phase 20 prompt (20:09 IST), it does not record the Phase 20 code written in this session.
+No log contents were copied or fabricated; local .log files remain excluded from Git via .gitignore.
+
+---
+
 ## [5af42fe] - 2026-12-25 20:03:27 IST
 
 - **Progression**: `9a55cee` --> `45f4743` --> `5af42fe`
