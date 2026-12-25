@@ -11,17 +11,31 @@ import {
   SectionHeader,
 } from '@/components';
 import { FamilyAssistanceBanner } from '@/components/FamilyAssistanceBanner';
+import { GovernmentServiceCard } from '@/components/GovernmentServiceCard';
 import { KnowledgeGuideCard } from '@/components/KnowledgeGuideCard';
+import { SmartJourneyPanel } from '@/components/SmartJourneyPanel';
+import { GOVERNMENT_SERVICES_CATALOG } from '@/data/governmentServices';
 import { PANCHAYAT_KNOWLEDGE_BASE } from '@/data/panchayatKnowledge';
 import { useApp } from '@/store/AppContext';
 import { KnowledgeCategory } from '@/types/knowledge';
+import { ServiceCategory } from '@/types/servicesExplorer';
 import {
   filterKnowledgeEntries,
   KNOWLEDGE_CATEGORY_LABELS,
   validateKnowledgeDatabase,
 } from '@/utils/knowledgeValidation';
+import {
+  ALL_SERVICE_CATEGORIES,
+  filterGovernmentServices,
+  SERVICE_CATEGORY_LABELS,
+  validateServicesCatalog,
+} from '@/utils/servicesExplorer';
 
-const CATEGORY_KEYS: (KnowledgeCategory | 'all')[] = [
+type ServicesMode = 'explorer' | 'journey' | 'panchayat';
+
+const SERVICE_CATEGORY_FILTERS: (ServiceCategory | 'all')[] = ['all', ...ALL_SERVICE_CATEGORIES];
+
+const KNOWLEDGE_CATEGORY_KEYS: (KnowledgeCategory | 'all')[] = [
   'all',
   'participation_rights',
   'certificates_taxes',
@@ -31,20 +45,34 @@ const CATEGORY_KEYS: (KnowledgeCategory | 'all')[] = [
 ];
 
 export function ServicesScreen() {
-  const { location, t, recordGuideVisit } = useApp();
-  const [query, setQuery] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState<KnowledgeCategory | 'all'>('all');
+  const { location, t, recordGuideVisit, recordLastActivity } = useApp();
+  const [mode, setMode] = useState<ServicesMode>('explorer');
 
-  const validation = useMemo(() => validateKnowledgeDatabase(PANCHAYAT_KNOWLEDGE_BASE), []);
-  const filtered = useMemo(
-    () => filterKnowledgeEntries(PANCHAYAT_KNOWLEDGE_BASE, query, selectedCategory),
-    [query, selectedCategory],
+  const [serviceQuery, setServiceQuery] = useState('');
+  const [serviceCategory, setServiceCategory] = useState<ServiceCategory | 'all'>('all');
+
+  const [guideQuery, setGuideQuery] = useState('');
+  const [guideCategory, setGuideCategory] = useState<KnowledgeCategory | 'all'>('all');
+
+  const catalogValidation = useMemo(() => validateServicesCatalog(GOVERNMENT_SERVICES_CATALOG), []);
+  const filteredServices = useMemo(
+    () => filterGovernmentServices(GOVERNMENT_SERVICES_CATALOG, serviceQuery, serviceCategory),
+    [serviceQuery, serviceCategory],
+  );
+
+  const knowledgeValidation = useMemo(
+    () => validateKnowledgeDatabase(PANCHAYAT_KNOWLEDGE_BASE),
+    [],
+  );
+  const filteredGuides = useMemo(
+    () => filterKnowledgeEntries(PANCHAYAT_KNOWLEDGE_BASE, guideQuery, guideCategory),
+    [guideQuery, guideCategory],
   );
 
   const header = (
     <AppHeader
       title={t.nav.services}
-      subtitle={`${PANCHAYAT_KNOWLEDGE_BASE.length} Panchayat Guides • ${location.localBodyName}`}
+      subtitle={`${GOVERNMENT_SERVICES_CATALOG.length} Services • ${PANCHAYAT_KNOWLEDGE_BASE.length} Guides • ${location.localBodyName}`}
     />
   );
 
@@ -52,61 +80,166 @@ export function ServicesScreen() {
     <ScreenContainer header={header}>
       <FamilyAssistanceBanner />
 
-      <InfoCallout
-        variant={validation.valid ? 'official' : 'warning'}
-        title="Guest Access & Source Verification"
-        message={`All ${validation.totalCount} Panchayat knowledge guides are available offline without registration. Fees and timelines marked "Confirm Locally" are never fabricated and should be verified on the official portal.`}
-      />
-
-      <AppInput
-        label="Search Panchayat Guides"
-        placeholder="e.g., Gram Sabha, MGNREGA, Property Tax, Water"
-        value={query}
-        onChangeText={setQuery}
-        leftIcon="search-outline"
-        rightIcon={query ? 'close-circle' : undefined}
-        rightIconAccessibilityLabel="Clear search"
-        onRightIconPress={() => setQuery('')}
-      />
-
       <View style={styles.chipRow}>
-        {CATEGORY_KEYS.map((category) => (
-          <AppButton
-            key={category}
-            label={KNOWLEDGE_CATEGORY_LABELS[category]}
-            size="sm"
-            variant={selectedCategory === category ? 'primary' : 'outline'}
-            onPress={() => setSelectedCategory(category)}
-          />
-        ))}
+        <AppButton
+          label="Explorer"
+          leftIcon="grid-outline"
+          size="sm"
+          variant={mode === 'explorer' ? 'primary' : 'outline'}
+          onPress={() => setMode('explorer')}
+        />
+        <AppButton
+          label="Smart Journey"
+          leftIcon="compass-outline"
+          size="sm"
+          variant={mode === 'journey' ? 'primary' : 'outline'}
+          onPress={() => setMode('journey')}
+        />
+        <AppButton
+          label="Panchayat Guides"
+          leftIcon="book-outline"
+          size="sm"
+          variant={mode === 'panchayat' ? 'primary' : 'outline'}
+          onPress={() => setMode('panchayat')}
+        />
       </View>
 
-      <SectionHeader
-        title="Panchayat Knowledge Database"
-        subtitle={`${filtered.length} of ${PANCHAYAT_KNOWLEDGE_BASE.length} guide${filtered.length === 1 ? '' : 's'} shown`}
-      />
+      {mode === 'explorer' ? (
+        <>
+          <InfoCallout
+            variant={catalogValidation.valid ? 'official' : 'warning'}
+            title="Government Services Explorer"
+            message={`Explore ${catalogValidation.totalCount} Tamil Nadu citizen services across all ${catalogValidation.categoriesCovered.length} categories — no registration needed. Unverified fees/timelines are clearly marked.`}
+          />
 
-      {filtered.length === 0 ? (
-        <EmptyState
-          title="No matching knowledge guides"
-          description="Try a simpler keyword or reset the category filter."
-          actionLabel="Clear Filters"
-          onActionPress={() => {
-            setQuery('');
-            setSelectedCategory('all');
+          <AppInput
+            label="Search Government Services"
+            placeholder="e.g., Property Tax, Patta, EC, Water, Scholarship"
+            value={serviceQuery}
+            onChangeText={setServiceQuery}
+            leftIcon="search-outline"
+            rightIcon={serviceQuery ? 'close-circle' : undefined}
+            rightIconAccessibilityLabel="Clear service search"
+            onRightIconPress={() => setServiceQuery('')}
+          />
+
+          <View style={styles.chipRow}>
+            {SERVICE_CATEGORY_FILTERS.map((cat) => (
+              <AppButton
+                key={cat}
+                label={SERVICE_CATEGORY_LABELS[cat]}
+                size="sm"
+                variant={serviceCategory === cat ? 'secondary' : 'outline'}
+                onPress={() => setServiceCategory(cat)}
+              />
+            ))}
+          </View>
+
+          <SectionHeader
+            title="Service Directory"
+            subtitle={`${filteredServices.length} of ${GOVERNMENT_SERVICES_CATALOG.length} service${filteredServices.length === 1 ? '' : 's'} shown`}
+          />
+
+          {filteredServices.length === 0 ? (
+            <EmptyState
+              title="No matching services"
+              description="Try a simpler keyword or try Smart Journey to describe your problem in plain words."
+              actionLabel="Open Smart Journey"
+              onActionPress={() => {
+                setServiceQuery('');
+                setServiceCategory('all');
+                setMode('journey');
+              }}
+            />
+          ) : (
+            <View style={styles.list}>
+              {filteredServices.map((service) => (
+                <GovernmentServiceCard
+                  key={service.id}
+                  service={service}
+                  onExpand={(item) =>
+                    recordLastActivity({
+                      label: item.name,
+                      subtitle: `Viewed in Services Explorer (${SERVICE_CATEGORY_LABELS[item.category]})`,
+                      route: '/services',
+                    })
+                  }
+                />
+              ))}
+            </View>
+          )}
+        </>
+      ) : null}
+
+      {mode === 'journey' ? (
+        <SmartJourneyPanel
+          onOpenServiceCategory={(_id, serviceName) => {
+            setServiceCategory('all');
+            setServiceQuery(serviceName);
+            setMode('explorer');
           }}
         />
-      ) : (
-        <View style={styles.list}>
-          {filtered.map((entry) => (
-            <KnowledgeGuideCard
-              key={entry.id}
-              entry={entry}
-              onExpand={(item) => recordGuideVisit(item.id, item.topicName)}
+      ) : null}
+
+      {mode === 'panchayat' ? (
+        <>
+          <InfoCallout
+            variant={knowledgeValidation.valid ? 'official' : 'warning'}
+            title="Guest Access & Source Verification"
+            message={`All ${knowledgeValidation.totalCount} Panchayat knowledge guides are available offline without registration. Fees and timelines marked "Confirm Locally" are never fabricated and should be verified on the official portal.`}
+          />
+
+          <AppInput
+            label="Search Panchayat Guides"
+            placeholder="e.g., Gram Sabha, MGNREGA, Property Tax, Water"
+            value={guideQuery}
+            onChangeText={setGuideQuery}
+            leftIcon="search-outline"
+            rightIcon={guideQuery ? 'close-circle' : undefined}
+            rightIconAccessibilityLabel="Clear search"
+            onRightIconPress={() => setGuideQuery('')}
+          />
+
+          <View style={styles.chipRow}>
+            {KNOWLEDGE_CATEGORY_KEYS.map((category) => (
+              <AppButton
+                key={category}
+                label={KNOWLEDGE_CATEGORY_LABELS[category]}
+                size="sm"
+                variant={guideCategory === category ? 'primary' : 'outline'}
+                onPress={() => setGuideCategory(category)}
+              />
+            ))}
+          </View>
+
+          <SectionHeader
+            title="Panchayat Knowledge Database"
+            subtitle={`${filteredGuides.length} of ${PANCHAYAT_KNOWLEDGE_BASE.length} guide${filteredGuides.length === 1 ? '' : 's'} shown`}
+          />
+
+          {filteredGuides.length === 0 ? (
+            <EmptyState
+              title="No matching knowledge guides"
+              description="Try a simpler keyword or reset the category filter."
+              actionLabel="Clear Filters"
+              onActionPress={() => {
+                setGuideQuery('');
+                setGuideCategory('all');
+              }}
             />
-          ))}
-        </View>
-      )}
+          ) : (
+            <View style={styles.list}>
+              {filteredGuides.map((entry) => (
+                <KnowledgeGuideCard
+                  key={entry.id}
+                  entry={entry}
+                  onExpand={(item) => recordGuideVisit(item.id, item.topicName)}
+                />
+              ))}
+            </View>
+          )}
+        </>
+      ) : null}
     </ScreenContainer>
   );
 }

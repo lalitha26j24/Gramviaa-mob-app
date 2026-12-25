@@ -57,6 +57,7 @@ describe('Phase 3 navigation, onboarding, and profile flows', () => {
 
   it('allows guest access to Services, AI Assistant, and saving local drafts in Report Issues', async () => {
     await render(wrap(<ServicesScreen />));
+    await fireEvent.press(screen.getByLabelText('Panchayat Guides'));
     expect(screen.getByText('Guest Access & Source Verification')).toBeTruthy();
     expect(screen.getByText('Gram Sabha and Citizen Participation')).toBeTruthy();
 
