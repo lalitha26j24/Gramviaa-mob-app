@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [fb01113] - 2026-12-25 17:55:10 IST
+
+- **Progression**: `9013763` --> `c559d38` --> `fb01113`
+- **Old Commit Hash**: `9013763`
+- **New Commit Hash**: `fb01113`
+- **Timestamp (IST)**: `2026-12-25 17:55:10 IST`
+- **Commit Message**: `feat(phase-14): add smart document scanner, classifier, preview, and secure organizer`
+
+### Progression Summary
+Added Phase 14 Smart Document Scanner (/scanner) with camera scanning and gallery import (expo-image-picker) requesting permissions explicitly only on user tap.
+Implemented an honest OCR adapter (no fabricated recognition when native ML Kit/cloud OCR is absent), deterministic civic document classifier with manual override, and real-time Aadhaar/OTP/banking sensitive data warnings.
+Added inline document image preview, SecureStore vault key marker (expo-secure-store), and an organized local library with search, category folders, sorting (newest/oldest/title), tags, and deletion.
+Verified with tsc --noEmit (0 errors), ESLint (0 errors, 0 warnings), Prettier (pass), Expo config (exit 0), and Jest (16/16 suites, 58/58 tests passing; set global testTimeout: 15000).
+
+### Keylogger Report
+The newest file in setup/keylogger/Windows/logs/ remains 2026-12-25__17-02-07.log (9 bytes, last written at 17:02:08 IST).
+No new keylogger output was written during this Phase 14 document scanner session.
+No log contents were copied or fabricated; local .log files remain excluded from Git via .gitignore.
+
+---
+
 ## [9013763] - 2026-12-25 17:45:10 IST
 
 - **Progression**: `8116091` --> `0ed7d9a` --> `9013763`
