@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [8116091] - 2026-12-25 17:28:46 IST
+
+- **Progression**: `1be23ca` --> `8f99e4e` --> `8116091`
+- **Old Commit Hash**: `1be23ca`
+- **New Commit Hash**: `8116091`
+- **Timestamp (IST)**: `2026-12-25 17:28:46 IST`
+- **Commit Message**: `feat(phase-12): build Gramvia AI assistant chatbot with grounded offline knowledge`
+
+### Progression Summary
+Built Phase 12 Gramvia AI Assistant (aiAssistantService.ts + upgraded AssistantScreen) supporting English, Tamil, and Tanglish intent detection.
+Answers service explanations, recommends Central/Tamil Nadu welfare schemes, generates document checklists, attaches verified HTTPS portal references, and provides Read/Stop narration via expo-speech.
+Requires confidence score >= 40 before matching services/guides so unknown questions honestly fall back without hallucinating rules, fees, or deadlines.
+Verified with tsc --noEmit (0 errors), ESLint (0 errors, 0 warnings), Prettier (pass), Expo config (exit 0), and Jest (14/14 suites, 52/52 tests passing).
+
+### Keylogger Report
+The newest file in setup/keylogger/Windows/logs/ remains 2026-12-25__17-02-07.log (9 bytes, last written at 17:02:08 IST).
+No new keylogger output was written during this Phase 12 AI assistant session.
+No log contents were copied or fabricated; local .log files remain excluded from Git via .gitignore.
+
+---
+
 ## [1be23ca] - 2026-12-25 17:19:38 IST
 
 - **Progression**: `28fd5ca` --> `6dd6be3` --> `1be23ca`
