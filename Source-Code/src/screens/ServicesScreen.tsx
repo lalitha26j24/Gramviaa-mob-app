@@ -129,6 +129,13 @@ export function ServicesScreen() {
           variant="outline"
           onPress={() => router.push('/prepare')}
         />
+        <AppButton
+          label="Scheme Finder"
+          leftIcon="ribbon-outline"
+          size="sm"
+          variant="outline"
+          onPress={() => router.push('/schemes')}
+        />
       </View>
 
       {mode === 'explorer' ? (

@@ -189,6 +189,10 @@ export function HomeScreen() {
       <SectionHeader
         title="Government Scheme Discovery"
         subtitle="Verified official portals — always confirm eligibility directly"
+        actionLabel="Explore Schemes"
+        onActionPress={() =>
+          navigateWithTracking('/schemes', 'Scheme Finder', 'Browsing Central & TN schemes')
+        }
       />
       <View style={styles.list}>
         {WELFARE_SCHEME_PREVIEWS.map((scheme) => (
