@@ -1,6 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 
+import { DEFAULT_CHECKLIST_ITEMS } from '@/data/dashboardData';
 import { DEFAULT_LOCATION } from '@/data/locations';
 import { getTranslations, TranslationBundle } from '@/i18n/translations';
 import { TextScaleOption, ThemeMode, useTheme } from '@/theme';
@@ -12,8 +13,10 @@ import {
   SupportedLanguageCode,
   UserProfile,
 } from '@/types';
+import { ChecklistItem, LastVisitedAction, RecentGuideVisit } from '@/types/dashboard';
 
 const STORAGE_KEY = 'gramvia_app_state_v1';
+const MAX_RECENT_GUIDES = 5;
 
 interface PersistedSnapshot {
   onboardingCompleted: boolean;
@@ -23,6 +26,9 @@ interface PersistedSnapshot {
   profile: UserProfile | null;
   familyAssistance: FamilyAssistanceState;
   issueDrafts: IssueDraft[];
+  recentGuides?: RecentGuideVisit[];
+  checklistItems?: ChecklistItem[];
+  lastActivity?: LastVisitedAction | null;
   themeMode?: ThemeMode;
   textScaleOption?: TextScaleOption;
 }
@@ -42,6 +48,9 @@ interface AppContextValue {
   profile: UserProfile | null;
   familyAssistance: FamilyAssistanceState;
   issueDrafts: IssueDraft[];
+  recentGuides: RecentGuideVisit[];
+  checklistItems: ChecklistItem[];
+  lastActivity: LastVisitedAction | null;
   completeOnboarding: () => void;
   resetOnboarding: () => void;
   setLanguage: (lang: SupportedLanguageCode) => void;
@@ -56,6 +65,10 @@ interface AppContextValue {
   setFamilyAssistance: (next: FamilyAssistanceState) => void;
   addIssueDraft: (draft: Omit<IssueDraft, 'id' | 'createdAt' | 'status'>) => void;
   deleteIssueDraft: (id: string) => void;
+  recordGuideVisit: (guideId: string, title: string) => void;
+  toggleChecklistItem: (id: string) => void;
+  resetChecklist: () => void;
+  recordLastActivity: (action: Omit<LastVisitedAction, 'updatedAt'>) => void;
 }
 
 const AppContext = createContext<AppContextValue | undefined>(undefined);
@@ -87,6 +100,9 @@ export function AppProvider({
   const [familyAssistance, setFamilyAssistanceState] =
     useState<FamilyAssistanceState>(DEFAULT_FAMILY_ASSISTANCE);
   const [issueDrafts, setIssueDrafts] = useState<IssueDraft[]>([]);
+  const [recentGuides, setRecentGuides] = useState<RecentGuideVisit[]>([]);
+  const [checklistItems, setChecklistItems] = useState<ChecklistItem[]>(DEFAULT_CHECKLIST_ITEMS);
+  const [lastActivity, setLastActivity] = useState<LastVisitedAction | null>(null);
 
   useEffect(() => {
     if (skipHydration) {
@@ -124,6 +140,15 @@ export function AppProvider({
         }
         if (Array.isArray(parsed.issueDrafts)) {
           setIssueDrafts(parsed.issueDrafts);
+        }
+        if (Array.isArray(parsed.recentGuides)) {
+          setRecentGuides(parsed.recentGuides.slice(0, MAX_RECENT_GUIDES));
+        }
+        if (Array.isArray(parsed.checklistItems) && parsed.checklistItems.length > 0) {
+          setChecklistItems(parsed.checklistItems);
+        }
+        if (parsed.lastActivity && parsed.lastActivity.route && parsed.lastActivity.label) {
+          setLastActivity(parsed.lastActivity);
         }
         if (
           parsed.themeMode === 'light' ||
@@ -168,6 +193,9 @@ export function AppProvider({
       profile,
       familyAssistance,
       issueDrafts,
+      recentGuides,
+      checklistItems,
+      lastActivity,
       themeMode,
       textScaleOption,
     };
@@ -185,6 +213,9 @@ export function AppProvider({
     profile,
     familyAssistance,
     issueDrafts,
+    recentGuides,
+    checklistItems,
+    lastActivity,
     themeMode,
     textScaleOption,
   ]);
@@ -218,9 +249,7 @@ export function AppProvider({
   const setFamilyAssistance = useCallback(
     (next: FamilyAssistanceState) => {
       setFamilyAssistanceState(next);
-      if (next.enabled && textScaleOption === 'small') {
-        setTextScaleOption('large');
-      } else if (next.enabled && textScaleOption === 'medium') {
+      if (next.enabled && (textScaleOption === 'small' || textScaleOption === 'medium')) {
         setTextScaleOption('large');
       }
     },
@@ -228,17 +257,56 @@ export function AppProvider({
   );
 
   const addIssueDraft = useCallback((draft: Omit<IssueDraft, 'id' | 'createdAt' | 'status'>) => {
+    const today = new Date().toISOString().slice(0, 10);
     const next: IssueDraft = {
       ...draft,
       id: `draft-${Date.now()}`,
-      createdAt: new Date().toISOString().slice(0, 10),
+      createdAt: today,
       status: 'draft_local',
     };
     setIssueDrafts((prev) => [next, ...prev]);
+    setLastActivity({
+      label: draft.title,
+      subtitle: 'Local issue draft saved in My Activity',
+      route: '/activity',
+      updatedAt: today,
+    });
   }, []);
 
   const deleteIssueDraft = useCallback((id: string) => {
     setIssueDrafts((prev) => prev.filter((item) => item.id !== id));
+  }, []);
+
+  const recordGuideVisit = useCallback((guideId: string, title: string) => {
+    const today = new Date().toISOString().slice(0, 10);
+    setRecentGuides((prev) => {
+      const deduped = prev.filter((item) => item.guideId !== guideId);
+      return [{ guideId, title, visitedAt: today }, ...deduped].slice(0, MAX_RECENT_GUIDES);
+    });
+    setLastActivity({
+      label: title,
+      subtitle: 'Last viewed Panchayat guide',
+      route: '/services',
+      guideId,
+      updatedAt: today,
+    });
+  }, []);
+
+  const toggleChecklistItem = useCallback((id: string) => {
+    setChecklistItems((prev) =>
+      prev.map((item) => (item.id === id ? { ...item, checked: !item.checked } : item)),
+    );
+  }, []);
+
+  const resetChecklist = useCallback(() => {
+    setChecklistItems(DEFAULT_CHECKLIST_ITEMS.map((item) => ({ ...item, checked: false })));
+  }, []);
+
+  const recordLastActivity = useCallback((action: Omit<LastVisitedAction, 'updatedAt'>) => {
+    setLastActivity({
+      ...action,
+      updatedAt: new Date().toISOString().slice(0, 10),
+    });
   }, []);
 
   const value = useMemo<AppContextValue>(
@@ -252,6 +320,9 @@ export function AppProvider({
       profile,
       familyAssistance,
       issueDrafts,
+      recentGuides,
+      checklistItems,
+      lastActivity,
       completeOnboarding,
       resetOnboarding,
       setLanguage,
@@ -262,6 +333,10 @@ export function AppProvider({
       setFamilyAssistance,
       addIssueDraft,
       deleteIssueDraft,
+      recordGuideVisit,
+      toggleChecklistItem,
+      resetChecklist,
+      recordLastActivity,
     }),
     [
       hydrated,
@@ -272,6 +347,9 @@ export function AppProvider({
       profile,
       familyAssistance,
       issueDrafts,
+      recentGuides,
+      checklistItems,
+      lastActivity,
       completeOnboarding,
       resetOnboarding,
       setLanguage,
@@ -282,6 +360,10 @@ export function AppProvider({
       setFamilyAssistance,
       addIssueDraft,
       deleteIssueDraft,
+      recordGuideVisit,
+      toggleChecklistItem,
+      resetChecklist,
+      recordLastActivity,
     ],
   );
 

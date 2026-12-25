@@ -31,7 +31,7 @@ const CATEGORY_KEYS: (KnowledgeCategory | 'all')[] = [
 ];
 
 export function ServicesScreen() {
-  const { location, t } = useApp();
+  const { location, t, recordGuideVisit } = useApp();
   const [query, setQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<KnowledgeCategory | 'all'>('all');
 
@@ -99,7 +99,11 @@ export function ServicesScreen() {
       ) : (
         <View style={styles.list}>
           {filtered.map((entry) => (
-            <KnowledgeGuideCard key={entry.id} entry={entry} />
+            <KnowledgeGuideCard
+              key={entry.id}
+              entry={entry}
+              onExpand={(item) => recordGuideVisit(item.id, item.topicName)}
+            />
           ))}
         </View>
       )}

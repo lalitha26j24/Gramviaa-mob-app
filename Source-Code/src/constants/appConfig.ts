@@ -7,7 +7,7 @@ export const APP_CONFIG = {
   futureExpansion: 'All Indian states and Union Territories',
   packageId: 'com.gramvia.app',
   version: '1.0.0',
-  phase: 4,
+  phase: 5,
   positioningNotice:
     'Gramvia is a citizen guidance and assistance platform, not a replacement for official government portals.',
 } as const;

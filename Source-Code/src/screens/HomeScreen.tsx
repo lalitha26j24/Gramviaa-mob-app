@@ -1,4 +1,5 @@
 import { useRouter } from 'expo-router';
+import { useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import {
@@ -6,6 +7,7 @@ import {
   AppCard,
   AppHeader,
   AppText,
+  EmptyState,
   GramviaLogo,
   InfoCallout,
   InfoCard,
@@ -13,18 +15,54 @@ import {
   SectionHeader,
   StatusBadge,
 } from '@/components';
+import {
+  AwarenessTipCard,
+  ChecklistShortcutCard,
+  ContinueWhereLeftOffCard,
+  DashboardWelcomeCard,
+  UniversalSearchBar,
+} from '@/components/dashboard';
 import { FamilyAssistanceBanner } from '@/components/FamilyAssistanceBanner';
 import { APP_CONFIG } from '@/constants/appConfig';
+import {
+  FREQUENT_SERVICE_IDS,
+  NEARBY_OFFICE_TYPES,
+  VERIFIED_ANNOUNCEMENTS,
+  VILLAGE_DEVELOPMENT_HIGHLIGHTS,
+  WELFARE_SCHEME_PREVIEWS,
+} from '@/data/dashboardData';
 import { PANCHAYAT_KNOWLEDGE_BASE } from '@/data/panchayatKnowledge';
 import { useResponsive } from '@/hooks/useResponsive';
 import { useApp } from '@/store/AppContext';
-import { useTheme } from '@/theme';
+import { DashboardRoute, UniversalSearchResult } from '@/types/dashboard';
+import { openExternalUrl } from '@/utils/links';
 
 export function HomeScreen() {
   const router = useRouter();
-  const { theme } = useTheme();
   const { gridColumns } = useResponsive();
-  const { t, location, accountMode, profile, issueDrafts } = useApp();
+  const { location, t, issueDrafts, recentGuides, recordGuideVisit, recordLastActivity } = useApp();
+
+  const frequentServices = useMemo(
+    () =>
+      FREQUENT_SERVICE_IDS.map((id) =>
+        PANCHAYAT_KNOWLEDGE_BASE.find((entry) => entry.id === id),
+      ).filter((entry): entry is NonNullable<typeof entry> => Boolean(entry)),
+    [],
+  );
+
+  const navigateWithTracking = (route: DashboardRoute, label: string, subtitle: string) => {
+    recordLastActivity({ label, subtitle, route });
+    router.push(route);
+  };
+
+  const handleSelectSearchResult = (result: UniversalSearchResult) => {
+    recordLastActivity({
+      label: result.title,
+      subtitle: `Opened from Universal Search (${result.typeLabel})`,
+      route: result.route,
+    });
+    router.push(result.route);
+  };
 
   const header = (
     <AppHeader
@@ -37,34 +75,30 @@ export function HomeScreen() {
     />
   );
 
-  const quickActions = [
+  const shortcutCards = [
     {
-      id: 'services',
-      title: `${t.nav.services} (${PANCHAYAT_KNOWLEDGE_BASE.length})`,
-      description: t.home.servicesCardDesc,
-      icon: 'documents-outline' as const,
-      route: '/services' as const,
-    },
-    {
-      id: 'assistant',
-      title: 'AI Assistant',
-      description: t.home.assistantCardDesc,
+      id: 'ask-ai',
+      title: 'Ask Gramvia AI',
+      description: 'Read honest offline FAQ answers for common Panchayat and citizen questions.',
       icon: 'chatbubbles-outline' as const,
       route: '/assistant' as const,
+      subtitle: 'Offline FAQ Assistant',
     },
     {
-      id: 'report',
-      title: 'Report Issues',
-      description: t.home.reportCardDesc,
+      id: 'doc-readiness',
+      title: 'Document Readiness',
+      description: 'Check required documents before visiting an office or TN e-Sevai centre.',
+      icon: 'clipboard-outline' as const,
+      route: '/services' as const,
+      subtitle: 'Reviewed document guides',
+    },
+    {
+      id: 'report-issue',
+      title: 'Report Village Issue',
+      description: `Prepare a local issue draft for ${location.localBodyName} (${issueDrafts.length} saved).`,
       icon: 'megaphone-outline' as const,
       route: '/report' as const,
-    },
-    {
-      id: 'activity',
-      title: `My Activity (${issueDrafts.length})`,
-      description: t.home.activityCardDesc,
-      icon: 'time-outline' as const,
-      route: '/activity' as const,
+      subtitle: 'Local issue draft preparation',
     },
   ];
 
@@ -72,58 +106,65 @@ export function HomeScreen() {
     <ScreenContainer header={header}>
       <FamilyAssistanceBanner />
 
-      <View
-        style={[
-          styles.hero,
-          {
-            backgroundColor: theme.colors.primary,
-            borderRadius: theme.radii.xl,
-            padding: theme.spacing.xxl,
-            borderWidth: theme.isHighContrast ? 2 : 0,
-            borderColor: theme.colors.borderStrong,
-          },
-          theme.shadows.lg,
-        ]}
-      >
-        <View style={styles.badgeRow}>
-          <StatusBadge
-            label={accountMode === 'registered' && profile ? profile.fullName : t.common.guestMode}
-            variant="guidance"
-            icon="person-outline"
-          />
-          <StatusBadge label="Offline Ready" variant="success" icon="cloud-offline-outline" />
-        </View>
-        <AppText
-          variant="display"
-          style={{ color: theme.colors.onPrimary }}
-          accessibilityRole="header"
-        >
-          {APP_CONFIG.name}
-        </AppText>
-        <AppText variant="body" style={{ color: theme.colors.onPrimary, opacity: 0.94 }}>
-          {t.home.welcome}
-        </AppText>
-        <View style={styles.heroActions}>
-          <AppButton
-            label="Explore Services"
-            variant="secondary"
-            leftIcon="compass-outline"
-            onPress={() => router.push('/services')}
-          />
-        </View>
+      {/* 1. Welcome Section */}
+      <DashboardWelcomeCard
+        onExploreServices={() =>
+          navigateWithTracking('/services', 'Panchayat Guides', 'Explored all 15 guides')
+        }
+        onChangeLocation={() => router.push('/profile')}
+      />
+
+      {/* 2. Universal Search */}
+      <UniversalSearchBar onSelectResult={handleSelectSearchResult} />
+
+      {/* Personalized Continue Where You Left Off */}
+      <ContinueWhereLeftOffCard onNavigate={(route) => router.push(route)} />
+
+      {/* 3. Frequently Used Government Services */}
+      <SectionHeader
+        title="Frequently Used Services"
+        subtitle="Quick access to core Panchayat and certificate guidance"
+        actionLabel="See all (15)"
+        onActionPress={() =>
+          navigateWithTracking('/services', 'All Panchayat Guides', 'Browsing full database')
+        }
+      />
+      <View style={[styles.grid, gridColumns > 1 ? styles.gridRow : undefined]}>
+        {frequentServices.map((service) => (
+          <View
+            key={service.id}
+            style={gridColumns > 1 ? styles.gridItemWide : styles.gridItemFull}
+          >
+            <InfoCard
+              title={service.topicName}
+              description={service.responsibleOffice}
+              icon="documents-outline"
+              onPress={() => {
+                recordGuideVisit(service.id, service.topicName);
+                router.push('/services');
+              }}
+            />
+          </View>
+        ))}
       </View>
 
-      <AppCard variant="outlined" onPress={() => router.push('/profile')}>
-        <AppText variant="overline" color="muted" uppercase>
-          {t.home.yourLocation}
-        </AppText>
-        <AppText variant="h3" color="brand">
-          {location.localBodyName} ({location.localBodyType})
-        </AppText>
-        <AppText variant="caption" color="secondary">
-          {location.districtName}, {location.stateName} • Tap to change
-        </AppText>
-      </AppCard>
+      {/* 4. Ask Gramvia AI • 5. Document Readiness Shortcut • 7. Report Village Issue */}
+      <SectionHeader
+        title={t.home.quickAccess}
+        subtitle="Offline guidance tools ready without registration"
+      />
+      <View style={[styles.grid, gridColumns > 1 ? styles.gridRow : undefined]}>
+        {shortcutCards.map((item) => (
+          <View key={item.id} style={gridColumns > 1 ? styles.gridItemWide : styles.gridItemFull}>
+            <InfoCard
+              title={item.title}
+              description={item.description}
+              icon={item.icon}
+              onPress={() => navigateWithTracking(item.route, item.title, item.subtitle)}
+            />
+          </View>
+        ))}
+      </View>
 
       <InfoCallout
         variant="guidance"
@@ -131,35 +172,196 @@ export function HomeScreen() {
         message={t.common.officialPortalNote}
       />
 
-      <SectionHeader title={t.home.quickAccess} />
-      <View style={[styles.grid, gridColumns > 1 ? styles.gridRow : undefined]}>
-        {quickActions.map((item) => (
-          <View key={item.id} style={gridColumns > 1 ? styles.gridItemWide : styles.gridItemFull}>
-            <InfoCard
-              title={item.title}
-              description={item.description}
-              icon={item.icon}
-              onPress={() => router.push(item.route)}
+      {/* 6. Government Scheme Discovery */}
+      <SectionHeader
+        title="Government Scheme Discovery"
+        subtitle="Verified official portals — always confirm eligibility directly"
+      />
+      <View style={styles.list}>
+        {WELFARE_SCHEME_PREVIEWS.map((scheme) => (
+          <AppCard key={scheme.id} variant="elevated">
+            <View style={styles.badgeRow}>
+              <StatusBadge label="Official Portal" variant="official" />
+              <StatusBadge label={`Verified: ${scheme.lastVerifiedDate}`} variant="info" />
+            </View>
+            <AppText variant="h3" color="brand">
+              {scheme.title}
+            </AppText>
+            <AppText variant="caption" color="muted">
+              {scheme.department}
+            </AppText>
+            <AppText variant="body" color="secondary">
+              {scheme.summary}
+            </AppText>
+            <AppText variant="caption" color="secondary">
+              {scheme.eligibilityNote}
+            </AppText>
+            <AppButton
+              label={scheme.officialPortalLabel}
+              variant="outline"
+              size="sm"
+              leftIcon="open-outline"
+              onPress={() => openExternalUrl(scheme.officialPortalUrl)}
             />
-          </View>
+          </AppCard>
         ))}
       </View>
+
+      {/* 8. Nearby Government Offices */}
+      <SectionHeader
+        title="Nearby Government Offices"
+        subtitle={`Key office types for ${location.localBodyName}, ${location.districtName}`}
+      />
+      <InfoCallout
+        variant="info"
+        icon="map-outline"
+        title="Live Map Lookup Coming Later"
+        message="GPS-based office pin discovery will be added in a later phase. Use these verified office roles and official directories to find the right counter."
+      />
+      <View style={styles.list}>
+        {NEARBY_OFFICE_TYPES.map((office) => (
+          <AppCard key={office.id} variant="outlined">
+            <View style={styles.badgeRow}>
+              <StatusBadge label={office.jurisdictionLevel} variant="guidance" icon={office.icon} />
+            </View>
+            <AppText variant="h3" color="brand">
+              {office.name}
+            </AppText>
+            <AppText variant="body" color="secondary">
+              {office.handles}
+            </AppText>
+            <AppText variant="caption" color="muted">
+              {office.hoursNote} • Verified: {office.lastVerifiedDate}
+            </AppText>
+            <AppButton
+              label={office.officialPortalLabel}
+              variant="ghost"
+              size="sm"
+              leftIcon="open-outline"
+              onPress={() => openExternalUrl(office.officialPortalUrl)}
+            />
+          </AppCard>
+        ))}
+      </View>
+
+      {/* 9. Recent Guides */}
+      <SectionHeader
+        title="Recent Guides"
+        subtitle="Quickly revisit Panchayat guides you opened recently"
+      />
+      {recentGuides.length === 0 ? (
+        <EmptyState
+          title="No recent guides yet"
+          description="Open any Panchayat guide from Frequently Used Services or the Services tab to see it here."
+          actionLabel="Browse Guides"
+          onActionPress={() => router.push('/services')}
+        />
+      ) : (
+        <View style={styles.list}>
+          {recentGuides.map((guide) => (
+            <AppCard
+              key={guide.guideId}
+              variant="outlined"
+              onPress={() => {
+                recordGuideVisit(guide.guideId, guide.title);
+                router.push('/services');
+              }}
+            >
+              <AppText variant="bodyStrong" color="brand">
+                {guide.title}
+              </AppText>
+              <AppText variant="caption" color="muted">
+                Last opened: {guide.visitedAt}
+              </AppText>
+            </AppCard>
+          ))}
+        </View>
+      )}
+
+      {/* 10. Saved Checklist (Document Readiness) */}
+      <SectionHeader
+        title="Saved Checklist"
+        subtitle="Interactive on-device document readiness tracker"
+      />
+      <ChecklistShortcutCard onOpenServices={() => router.push('/services')} />
+
+      {/* 11. Latest Verified Announcements */}
+      <SectionHeader
+        title="Latest Verified Announcements"
+        subtitle="Source-referenced civic notices and reminders"
+      />
+      <View style={styles.list}>
+        {VERIFIED_ANNOUNCEMENTS.map((ann) => (
+          <AppCard key={ann.id} variant="elevated">
+            <View style={styles.badgeRow}>
+              <StatusBadge label={ann.category} variant="warning" />
+              <StatusBadge
+                label={ann.sourceType === 'official' ? 'Official Source' : 'General Guidance'}
+                variant={ann.sourceType === 'official' ? 'official' : 'guidance'}
+              />
+            </View>
+            <AppText variant="h3" color="brand">
+              {ann.title}
+            </AppText>
+            <AppText variant="body" color="secondary">
+              {ann.summary}
+            </AppText>
+            <AppText variant="caption" color="muted">
+              Source: {ann.sourceName} • Verified: {ann.lastVerifiedDate}
+            </AppText>
+            <AppButton
+              label="Open Source"
+              variant="ghost"
+              size="sm"
+              leftIcon="open-outline"
+              onPress={() => openExternalUrl(ann.sourceUrl)}
+            />
+          </AppCard>
+        ))}
+      </View>
+
+      {/* 12. Village Development Highlights */}
+      <SectionHeader
+        title="Village Development Highlights"
+        subtitle="Transparent public planning references — no unverified figures"
+      />
+      <View style={styles.list}>
+        {VILLAGE_DEVELOPMENT_HIGHLIGHTS.map((item) => (
+          <AppCard key={item.id} variant="outlined">
+            <View style={styles.badgeRow}>
+              <StatusBadge label={item.focusArea} variant="success" icon="leaf-outline" />
+            </View>
+            <AppText variant="h3" color="brand">
+              {item.title}
+            </AppText>
+            <AppText variant="body" color="secondary">
+              {item.summary}
+            </AppText>
+            <AppText variant="caption" color="muted">
+              Reference: {item.portalLabel} • Verified: {item.lastVerifiedDate}
+            </AppText>
+            <AppButton
+              label={item.portalLabel}
+              variant="outline"
+              size="sm"
+              leftIcon="open-outline"
+              onPress={() => openExternalUrl(item.portalUrl)}
+            />
+          </AppCard>
+        ))}
+      </View>
+
+      {/* 13. Citizen Awareness Tip */}
+      <SectionHeader
+        title="Citizen Awareness Tip"
+        subtitle="Practical civic habits to save time and protect your privacy"
+      />
+      <AwarenessTipCard />
     </ScreenContainer>
   );
 }
 
 const styles = StyleSheet.create({
-  hero: {
-    gap: 10,
-  },
-  badgeRow: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 8,
-  },
-  heroActions: {
-    marginTop: 6,
-  },
   grid: {
     gap: 12,
   },
@@ -172,5 +374,13 @@ const styles = StyleSheet.create({
   },
   gridItemWide: {
     width: '48%',
+  },
+  list: {
+    gap: 12,
+  },
+  badgeRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
   },
 });

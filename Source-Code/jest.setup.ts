@@ -41,6 +41,7 @@ jest.mock('expo-router', () => ({
     navigate: jest.fn(),
     back: jest.fn(),
   }),
+  useLocalSearchParams: () => ({}),
   Redirect: () => null,
   Stack: Object.assign(({ children }: { children?: React.ReactNode }) => children ?? null, {
     Screen: () => null,

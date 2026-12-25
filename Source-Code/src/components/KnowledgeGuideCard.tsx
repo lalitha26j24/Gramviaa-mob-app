@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Linking, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import {
   AppButton,
@@ -11,17 +11,20 @@ import {
 } from '@/components';
 import { PanchayatKnowledgeEntry } from '@/types/knowledge';
 import { getContentFreshness, KNOWLEDGE_CATEGORY_LABELS } from '@/utils/knowledgeValidation';
+import { openExternalUrl } from '@/utils/links';
 
 export interface KnowledgeGuideCardProps {
   entry: PanchayatKnowledgeEntry;
   defaultExpanded?: boolean;
   referenceDate?: Date;
+  onExpand?: (entry: PanchayatKnowledgeEntry) => void;
 }
 
 export function KnowledgeGuideCard({
   entry,
   defaultExpanded = false,
   referenceDate,
+  onExpand,
 }: KnowledgeGuideCardProps) {
   const [expanded, setExpanded] = useState(defaultExpanded);
   const freshness = getContentFreshness(entry, referenceDate);
@@ -34,16 +37,7 @@ export function KnowledgeGuideCard({
         : 'official';
 
   const handleOpenLink = (url: string) => {
-    Linking.canOpenURL(url)
-      .then((supported) => {
-        if (supported) {
-          return Linking.openURL(url);
-        }
-        return undefined;
-      })
-      .catch(() => {
-        // Ignore link errors gracefully on unsupported devices/environments.
-      });
+    openExternalUrl(url);
   };
 
   return (
@@ -85,7 +79,13 @@ export function KnowledgeGuideCard({
         variant={expanded ? 'outline' : 'secondary'}
         size="sm"
         rightIcon={expanded ? 'chevron-up' : 'chevron-down'}
-        onPress={() => setExpanded((prev) => !prev)}
+        onPress={() => {
+          const next = !expanded;
+          setExpanded(next);
+          if (next) {
+            onExpand?.(entry);
+          }
+        }}
       />
 
       {expanded ? (
