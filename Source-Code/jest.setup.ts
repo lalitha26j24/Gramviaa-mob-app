@@ -101,3 +101,10 @@ jest.mock('expo-location', () => ({
     coords: { latitude: 10.0308, longitude: 78.3402, accuracy: 12 },
   })),
 }));
+
+jest.mock('expo-notifications', () => ({
+  SchedulableTriggerInputTypes: { DATE: 'date' },
+  requestPermissionsAsync: jest.fn(async () => ({ granted: true })),
+  scheduleNotificationAsync: jest.fn(async () => 'mock-notif-id'),
+  cancelScheduledNotificationAsync: jest.fn(async () => undefined),
+}));
