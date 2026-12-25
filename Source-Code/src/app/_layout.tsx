@@ -41,6 +41,7 @@ function ThemedRoot() {
         <Stack.Screen name="scanner" options={{ headerShown: false }} />
         <Stack.Screen name="offices" options={{ headerShown: false }} />
         <Stack.Screen name="development" options={{ headerShown: false }} />
+        <Stack.Screen name="academy" options={{ headerShown: false }} />
       </Stack>
     </>
   );

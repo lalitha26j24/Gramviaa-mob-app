@@ -157,6 +157,13 @@ export function ServicesScreen() {
           variant="outline"
           onPress={() => router.push('/development')}
         />
+        <AppButton
+          label="Academy"
+          leftIcon="school-outline"
+          size="sm"
+          variant="outline"
+          onPress={() => router.push('/academy')}
+        />
       </View>
 
       {mode === 'explorer' ? (

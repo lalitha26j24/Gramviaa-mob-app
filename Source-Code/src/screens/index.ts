@@ -4,6 +4,7 @@ export { DocumentReadinessScreen } from '@/screens/DocumentReadinessScreen';
 export { DocumentScannerScreen } from '@/screens/DocumentScannerScreen';
 export { HomeScreen } from '@/screens/HomeScreen';
 export { InteractiveGuideScreen } from '@/screens/InteractiveGuideScreen';
+export { LearningAcademyScreen } from '@/screens/LearningAcademyScreen';
 export { MyActivityScreen } from '@/screens/MyActivityScreen';
 export { OfficeFinderScreen } from '@/screens/OfficeFinderScreen';
 export { OnboardingScreen } from '@/screens/OnboardingScreen';

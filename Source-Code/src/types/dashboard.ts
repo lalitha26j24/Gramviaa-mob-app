@@ -13,7 +13,8 @@ export type DashboardRoute =
   | '/voice-assist'
   | '/scanner'
   | '/offices'
-  | '/development';
+  | '/development'
+  | '/academy';
 
 export interface RecentGuideVisit {
   guideId: string;

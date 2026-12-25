@@ -129,6 +129,15 @@ export function HomeScreen() {
       route: '/scanner' as const,
       subtitle: 'Document scanner & organizer',
     },
+    {
+      id: 'citizen-academy',
+      title: 'Citizen Learning Academy',
+      description:
+        'Rights, Panchayat modules, quizzes, safety & UMANG/e-Sevai/DigiLocker tutorials.',
+      icon: 'school-outline' as const,
+      route: '/academy' as const,
+      subtitle: 'Citizen Learning Academy',
+    },
   ];
 
   return (
