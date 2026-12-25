@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [7d32165] - 2026-12-25 11:36:28 IST
+
+- **Progression**: `45ca37b` --> `4c0609f` --> `7d32165`
+- **Old Commit Hash**: `45ca37b`
+- **New Commit Hash**: `7d32165`
+- **Timestamp (IST)**: `2026-12-25 11:36:28 IST`
+- **Commit Message**: `feat(phase-8): implement bilingual smart search with typos, synonyms, filters, and voice`
+
+### Progression Summary
+Implemented Phase 8 bilingual Smart Search across English, Tamil, and Tanglish covering all 6 entity types (services, schemes, documents, offices, guides, and FAQs).
+Added bounded Levenshtein typo tolerance, 22 bilingual synonym clusters, instant autocomplete/popular suggestions, and entity-type filter pills inside UniversalSearchBar.
+Added honest voice search (browser Web Speech API en-IN/ta-IN with permission handling on web, plus transparent keyboard-mic guidance and spoken-phrase chips fallback).
+Verified with tsc --noEmit (0 errors), ESLint (0 errors, 0 warnings), Prettier (pass), Expo config (exit 0), and Jest (10/10 suites, 39/39 tests passing).
+
+### Keylogger Report
+The newest file in setup/keylogger/Windows/logs/ remains 2026-12-25__11-01-46.log (15 bytes, last written at 11:01:50 IST).
+No new keylogger output was written during this Phase 8 smart search session.
+No log contents were copied or fabricated; local .log files remain excluded from Git via .gitignore.
+
+---
+
 ## [45ca37b] - 2026-12-25 11:26:14 IST
 
 - **Progression**: `5989911` --> `87bc133` --> `45ca37b`
