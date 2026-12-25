@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [28fd5ca] - 2026-12-25 17:10:55 IST
+
+- **Progression**: `459aebf` --> `bd26aee` --> `28fd5ca`
+- **Old Commit Hash**: `459aebf`
+- **New Commit Hash**: `28fd5ca`
+- **Timestamp (IST)**: `2026-12-25 17:10:55 IST`
+- **Commit Message**: `feat(phase-10): add application/complaint letter generator, printable summary, and PDF export`
+
+### Progression Summary
+Added Phase 10 Application Preparation (/prepare) featuring 3 application letter templates and 3 complaint letter templates with safe HTML escaping.
+Supports editable letter template body (with one-tap Reset), personal preparation notes, document reminder checklist, printable summary preview, on-device saved drafts (AsyncStorage), and Print / PDF export via expo-print and expo-sharing.
+Every draft, printable summary, and exported PDF displays the preparation-only disclaimer confirming Gramvia never submits official applications or complaints.
+Wired links from HomeScreen, ServicesScreen, and ReportIssuesScreen and verified with tsc --noEmit (0 errors), ESLint (0 errors, 0 warnings), Prettier (pass), Expo config (exit 0), and Jest (12/12 suites, 45/45 tests passing).
+
+### Keylogger Report
+The newest file in setup/keylogger/Windows/logs/ is 2026-12-25__17-02-07.log (9 bytes, last written at 17:02:08 IST).
+Because its timestamp predates the Phase 10 prompt (17:07 IST), it does not record the Phase 10 code written in this session.
+No log contents were copied or fabricated; local .log files remain excluded from Git via .gitignore.
+
+---
+
 ## [459aebf] - 2026-12-25 16:57:51 IST
 
 - **Progression**: `7d32165` --> `b2a101d` --> `459aebf`
