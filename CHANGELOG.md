@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [9013763] - 2026-12-25 17:45:10 IST
+
+- **Progression**: `8116091` --> `0ed7d9a` --> `9013763`
+- **Old Commit Hash**: `8116091`
+- **New Commit Hash**: `9013763`
+- **Timestamp (IST)**: `2026-12-25 17:45:10 IST`
+- **Commit Message**: `feat(phase-13): add English/Tamil/Hindi voice assistance, STT/TTS, and read-aloud hub`
+
+### Progression Summary
+Extended Gramvia to support English (en-IN), Tamil (ta-IN), and Hindi (hi-IN) across translations, preferences, Smart Search Devanagari synonyms, and speech locales.
+Added dedicated Voice & Language Hub (/voice-assist) featuring language switcher, Text-to-Speech tester with Slow/Normal/Fast speed controls, honest Speech-to-Text voice search with multilingual spoken-phrase chips, and Read-Aloud Guide launchers.
+Upgraded InteractiveGuideView read-aloud controls to respect active language and speech rate (0.8x/0.95x/1.15x).
+Verified with tsc --noEmit (0 errors), ESLint (0 errors, 0 warnings), Prettier (pass), Expo config (exit 0), and Jest (15/15 suites, 55/55 tests passing).
+
+### Keylogger Report
+The newest file in setup/keylogger/Windows/logs/ remains 2026-12-25__17-02-07.log (9 bytes, last written at 17:02:08 IST).
+No new keylogger output was written during this Phase 13 voice and multilingual session.
+No log contents were copied or fabricated; local .log files remain excluded from Git via .gitignore.
+
+---
+
 ## [8116091] - 2026-12-25 17:28:46 IST
 
 - **Progression**: `1be23ca` --> `8f99e4e` --> `8116091`
