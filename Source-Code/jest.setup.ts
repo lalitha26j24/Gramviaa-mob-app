@@ -93,3 +93,11 @@ jest.mock('expo-secure-store', () => {
     }),
   };
 });
+
+jest.mock('expo-location', () => ({
+  Accuracy: { Balanced: 3 },
+  requestForegroundPermissionsAsync: jest.fn(async () => ({ granted: true })),
+  getCurrentPositionAsync: jest.fn(async () => ({
+    coords: { latitude: 10.0308, longitude: 78.3402, accuracy: 12 },
+  })),
+}));

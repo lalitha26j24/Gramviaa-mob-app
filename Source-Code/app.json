@@ -53,6 +53,12 @@
           "photosPermission": "Gramvia requests photo access only when you choose to import a document image."
         }
       ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Gramvia requests your location only when you tap Use Current Location while preparing a village issue draft."
+        }
+      ],
       "expo-secure-store"
     ],
     "experiments": {

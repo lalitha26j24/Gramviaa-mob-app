@@ -14,6 +14,7 @@ import {
   UserProfile,
 } from '@/types';
 import { ChecklistItem, LastVisitedAction, RecentGuideVisit } from '@/types/dashboard';
+import { generateLocalDraftReferenceId } from '@/utils/issueReporting';
 
 const STORAGE_KEY = 'gramvia_app_state_v1';
 const MAX_RECENT_GUIDES = 5;
@@ -63,7 +64,9 @@ interface AppContextValue {
   }) => void;
   clearLocalProfile: () => void;
   setFamilyAssistance: (next: FamilyAssistanceState) => void;
-  addIssueDraft: (draft: Omit<IssueDraft, 'id' | 'createdAt' | 'status'>) => void;
+  addIssueDraft: (
+    draft: Omit<IssueDraft, 'id' | 'createdAt' | 'status' | 'referenceId'>,
+  ) => IssueDraft;
   deleteIssueDraft: (id: string) => void;
   recordGuideVisit: (guideId: string, title: string) => void;
   toggleChecklistItem: (id: string) => void;
@@ -256,22 +259,29 @@ export function AppProvider({
     [textScaleOption, setTextScaleOption],
   );
 
-  const addIssueDraft = useCallback((draft: Omit<IssueDraft, 'id' | 'createdAt' | 'status'>) => {
-    const today = new Date().toISOString().slice(0, 10);
-    const next: IssueDraft = {
-      ...draft,
-      id: `draft-${Date.now()}`,
-      createdAt: today,
-      status: 'draft_local',
-    };
-    setIssueDrafts((prev) => [next, ...prev]);
-    setLastActivity({
-      label: draft.title,
-      subtitle: 'Local issue draft saved in My Activity',
-      route: '/activity',
-      updatedAt: today,
-    });
-  }, []);
+  const addIssueDraft = useCallback(
+    (draft: Omit<IssueDraft, 'id' | 'createdAt' | 'status' | 'referenceId'>): IssueDraft => {
+      const now = new Date();
+      const today = now.toISOString().slice(0, 10);
+      const referenceId = generateLocalDraftReferenceId(draft.category, now);
+      const next: IssueDraft = {
+        ...draft,
+        id: `draft-${Date.now()}`,
+        referenceId,
+        createdAt: today,
+        status: 'draft_local',
+      };
+      setIssueDrafts((prev) => [next, ...prev]);
+      setLastActivity({
+        label: draft.title,
+        subtitle: `Local draft ${referenceId} saved in My Activity`,
+        route: '/activity',
+        updatedAt: today,
+      });
+      return next;
+    },
+    [],
+  );
 
   const deleteIssueDraft = useCallback((id: string) => {
     setIssueDrafts((prev) => prev.filter((item) => item.id !== id));

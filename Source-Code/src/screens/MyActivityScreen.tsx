@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { StyleSheet, View } from 'react-native';
+import { Image, StyleSheet, View } from 'react-native';
 
 import {
   AppButton,
@@ -15,9 +15,12 @@ import {
 import { FamilyAssistanceBanner } from '@/components/FamilyAssistanceBanner';
 import { ISSUE_CATEGORIES } from '@/data/services';
 import { useApp } from '@/store/AppContext';
+import { useTheme } from '@/theme';
+import { formatCoordinates } from '@/utils/issueReporting';
 
 export function MyActivityScreen() {
   const router = useRouter();
+  const { theme } = useTheme();
   const { issueDrafts, deleteIssueDraft, accountMode, profile, location, t } = useApp();
 
   const header = (
@@ -51,7 +54,7 @@ export function MyActivityScreen() {
       <InfoCallout
         variant="info"
         title="No Fake Tracking Statuses"
-        message="Items below are local drafts prepared on this device. Gramvia never displays simulated government application or complaint tracking statuses."
+        message="Items below are local drafts prepared on this device with local reference IDs (GV-DRF-...). Gramvia never displays simulated government application or complaint tracking statuses."
       />
 
       <SectionHeader
@@ -62,7 +65,7 @@ export function MyActivityScreen() {
       {issueDrafts.length === 0 ? (
         <EmptyState
           title="No issue drafts saved yet"
-          description="Prepare a local issue note in Report Issues to review it before visiting your Panchayat office or official portal."
+          description="Prepare a local issue note with photos and GPS in Report Issues before visiting your Panchayat office or official portal."
           actionLabel="Prepare Issue Draft"
           onActionPress={() => router.push('/report')}
         />
@@ -77,12 +80,41 @@ export function MyActivityScreen() {
                   <StatusBadge label="Local Draft — Not Submitted" variant="warning" />
                   <StatusBadge label={categoryLabel} variant="info" />
                 </View>
+                {draft.referenceId ? (
+                  <AppText variant="caption" color="brand">
+                    Local Draft Ref: {draft.referenceId}
+                  </AppText>
+                ) : null}
                 <AppText variant="h3" color="brand">
                   {draft.title}
                 </AppText>
                 <AppText variant="body" color="secondary">
                   {draft.description}
                 </AppText>
+                {draft.landmark ? (
+                  <AppText variant="caption" color="secondary">
+                    Landmark: {draft.landmark}
+                  </AppText>
+                ) : null}
+                {draft.coordinates ? (
+                  <AppText variant="caption" color="muted">
+                    GPS: {formatCoordinates(draft.coordinates)}
+                  </AppText>
+                ) : null}
+                {draft.photoUris && draft.photoUris.length > 0 ? (
+                  <View style={styles.badgeRow}>
+                    {draft.photoUris.map((uri, idx) => (
+                      <Image
+                        key={`${draft.id}-photo-${idx}`}
+                        source={{ uri }}
+                        style={[
+                          styles.thumb,
+                          { borderRadius: theme.radii.sm, borderColor: theme.colors.border },
+                        ]}
+                      />
+                    ))}
+                  </View>
+                ) : null}
                 <AppText variant="caption" color="muted">
                   {draft.locationLabel} • Saved: {draft.createdAt}
                 </AppText>
@@ -110,5 +142,10 @@ const styles = StyleSheet.create({
   },
   list: {
     gap: 12,
+  },
+  thumb: {
+    width: 72,
+    height: 56,
+    borderWidth: 1,
   },
 });

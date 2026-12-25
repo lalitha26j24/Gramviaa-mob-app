@@ -71,14 +71,31 @@ export interface FamilyAssistanceState {
 }
 
 export type IssueCategory =
-  'drinking_water' | 'streetlights' | 'roads' | 'drainage' | 'sanitation' | 'other';
+  | 'roads'
+  | 'drinking_water'
+  | 'drainage'
+  | 'streetlights'
+  | 'garbage'
+  | 'infrastructure'
+  | 'sanitation'
+  | 'other';
+
+export interface IssueCoordinates {
+  latitude: number;
+  longitude: number;
+  accuracyMeters?: number;
+}
 
 export interface IssueDraft {
   id: string;
+  referenceId?: string;
   category: IssueCategory;
   title: string;
   description: string;
   locationLabel: string;
+  landmark?: string;
+  coordinates?: IssueCoordinates;
+  photoUris?: string[];
   createdAt: string;
   status: 'draft_local';
 }

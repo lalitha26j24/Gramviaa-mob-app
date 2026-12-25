@@ -69,12 +69,13 @@ export const SERVICE_GUIDES: ServiceGuidePreview[] = [
 ];
 
 export const ISSUE_CATEGORIES: { key: IssueCategory; label: string; icon: string }[] = [
-  { key: 'drinking_water', label: 'Drinking Water', icon: 'water-outline' },
-  { key: 'streetlights', label: 'Streetlights', icon: 'bulb-outline' },
-  { key: 'roads', label: 'Roads & Paths', icon: 'trail-sign-outline' },
+  { key: 'roads', label: 'Roads', icon: 'trail-sign-outline' },
+  { key: 'drinking_water', label: 'Water', icon: 'water-outline' },
   { key: 'drainage', label: 'Drainage', icon: 'rainy-outline' },
-  { key: 'sanitation', label: 'Sanitation', icon: 'trash-outline' },
-  { key: 'other', label: 'Other Local Issue', icon: 'ellipsis-horizontal-circle-outline' },
+  { key: 'streetlights', label: 'Streetlights', icon: 'bulb-outline' },
+  { key: 'garbage', label: 'Garbage', icon: 'trash-outline' },
+  { key: 'infrastructure', label: 'Infrastructure', icon: 'construct-outline' },
+  { key: 'other', label: 'Other', icon: 'ellipsis-horizontal-circle-outline' },
 ];
 
 export const OFFLINE_FAQ_PROMPTS = [
