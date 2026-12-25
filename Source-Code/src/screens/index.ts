@@ -7,6 +7,7 @@ export { InteractiveGuideScreen } from '@/screens/InteractiveGuideScreen';
 export { LearningAcademyScreen } from '@/screens/LearningAcademyScreen';
 export { MyActivityScreen } from '@/screens/MyActivityScreen';
 export { OfficeFinderScreen } from '@/screens/OfficeFinderScreen';
+export { OfflineFamilyScreen } from '@/screens/OfflineFamilyScreen';
 export { OnboardingScreen } from '@/screens/OnboardingScreen';
 export { ProfileScreen } from '@/screens/ProfileScreen';
 export { ReportIssuesScreen } from '@/screens/ReportIssuesScreen';

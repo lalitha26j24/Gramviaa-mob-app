@@ -14,7 +14,8 @@ export type DashboardRoute =
   | '/scanner'
   | '/offices'
   | '/development'
-  | '/academy';
+  | '/academy'
+  | '/offline-family';
 
 export interface RecentGuideVisit {
   guideId: string;

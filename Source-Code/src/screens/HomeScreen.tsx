@@ -138,6 +138,15 @@ export function HomeScreen() {
       route: '/academy' as const,
       subtitle: 'Citizen Learning Academy',
     },
+    {
+      id: 'offline-family',
+      title: 'Offline & Family Mode',
+      description:
+        'Offline guides, saved schemes, checklists, drafts, sync queue & family profiles.',
+      icon: 'people-outline' as const,
+      route: '/offline-family' as const,
+      subtitle: 'Offline vault & family profiles',
+    },
   ];
 
   return (

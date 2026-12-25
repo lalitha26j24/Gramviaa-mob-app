@@ -280,6 +280,14 @@ export function ProfileScreen() {
       />
 
       <AppButton
+        label="Open Offline Vault & Family Profiles"
+        variant="primary"
+        leftIcon="people-outline"
+        onPress={() => router.push('/offline-family')}
+        fullWidth
+      />
+
+      <AppButton
         label="Open Voice & Language Hub"
         variant="secondary"
         leftIcon="mic-outline"
