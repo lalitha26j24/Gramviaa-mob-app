@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Image, StyleSheet, View } from 'react-native';
 
 import {
@@ -23,6 +23,7 @@ import {
 import { useApp } from '@/store/AppContext';
 import { useTheme } from '@/theme';
 import { IssueCategory, IssueCoordinates } from '@/types';
+import { findSimilarLocalDrafts } from '@/utils/duplicateComplaintDetector';
 import { captureCurrentGpsLocation, formatCoordinates } from '@/utils/issueReporting';
 import { openExternalUrl } from '@/utils/links';
 
@@ -31,7 +32,7 @@ const MAX_PHOTOS = 3;
 export function ReportIssuesScreen() {
   const router = useRouter();
   const { theme } = useTheme();
-  const { location, addIssueDraft } = useApp();
+  const { location, issueDrafts, addIssueDraft } = useApp();
 
   const [category, setCategory] = useState<IssueCategory>('roads');
   const [title, setTitle] = useState('');
@@ -43,6 +44,20 @@ export function ReportIssuesScreen() {
   const [locationNotice, setLocationNotice] = useState('');
   const [errorText, setErrorText] = useState('');
   const [lastRefId, setLastRefId] = useState('');
+
+  const similarDrafts = useMemo(
+    () =>
+      findSimilarLocalDrafts(
+        {
+          category,
+          title,
+          description,
+          landmark,
+        },
+        issueDrafts,
+      ),
+    [category, title, description, landmark, issueDrafts],
+  );
 
   const handleAddPhotoCamera = async () => {
     if (photoUris.length >= MAX_PHOTOS) {
@@ -280,6 +295,15 @@ export function ReportIssuesScreen() {
           </AppText>
         ) : null}
       </AppCard>
+
+      {similarDrafts.length > 0 ? (
+        <InfoCallout
+          variant="warning"
+          icon="copy-outline"
+          title="Similar Local Draft Detected (Private Check)"
+          message={`Matches "${similarDrafts[0].draft.title}" (${similarDrafts[0].similarityScore}% similar, checked on this device only). You may still save this draft if it is a separate issue.`}
+        />
+      ) : null}
 
       <AppButton
         label="Save Draft Locally"

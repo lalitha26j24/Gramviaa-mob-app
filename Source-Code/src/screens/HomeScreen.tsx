@@ -20,6 +20,7 @@ import {
   ChecklistShortcutCard,
   ContinueWhereLeftOffCard,
   DashboardWelcomeCard,
+  SmartRecommendationsCard,
   UniversalSearchBar,
 } from '@/components/dashboard';
 import { FamilyAssistanceBanner } from '@/components/FamilyAssistanceBanner';
@@ -174,6 +175,9 @@ export function HomeScreen() {
 
       {/* Personalized Continue Where You Left Off */}
       <ContinueWhereLeftOffCard onNavigate={(route) => router.push(route)} />
+
+      {/* Smart Citizen Recommendations (Privacy-First, On-Device) */}
+      <SmartRecommendationsCard onNavigate={(route) => router.push(route)} />
 
       {/* 3. Frequently Used Government Services */}
       <SectionHeader

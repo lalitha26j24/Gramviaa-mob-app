@@ -13,6 +13,7 @@ import {
   SectionHeader,
   StatusBadge,
 } from '@/components';
+import { CitizenFeedbackCard } from '@/components/CitizenFeedbackCard';
 import { FamilyAssistanceBanner } from '@/components/FamilyAssistanceBanner';
 import { LocationSelector } from '@/components/LocationSelector';
 import { SUPPORTED_LANGUAGES } from '@/constants/appConfig';
@@ -271,6 +272,8 @@ export function ProfileScreen() {
       </AppCard>
 
       <LocationSelector value={location} onChange={setLocation} />
+
+      <CitizenFeedbackCard />
 
       <InfoCallout
         variant="official"
