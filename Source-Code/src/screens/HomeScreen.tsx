@@ -244,12 +244,20 @@ export function HomeScreen() {
       <SectionHeader
         title="Nearby Government Offices"
         subtitle={`Key office types for ${location.localBodyName}, ${location.districtName}`}
+        actionLabel="Find Offices"
+        onActionPress={() =>
+          navigateWithTracking(
+            '/offices',
+            'Government Office Finder',
+            'Locating offices & directions',
+          )
+        }
       />
       <InfoCallout
-        variant="info"
+        variant="official"
         icon="map-outline"
-        title="Live Map Lookup Coming Later"
-        message="GPS-based office pin discovery will be added in a later phase. Use these verified office roles and official directories to find the right counter."
+        title="Office Finder & Maps Directions Available"
+        message="Open Government Office Finder for District Collectorates, BDO offices, Panchayat offices, and e-Sevai centres with Google Maps search and turn-by-turn directions."
       />
       <View style={styles.list}>
         {NEARBY_OFFICE_TYPES.map((office) => (

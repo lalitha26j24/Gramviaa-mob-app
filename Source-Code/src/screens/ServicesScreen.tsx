@@ -143,6 +143,13 @@ export function ServicesScreen() {
           variant="outline"
           onPress={() => router.push('/scanner')}
         />
+        <AppButton
+          label="Office Finder"
+          leftIcon="map-outline"
+          size="sm"
+          variant="outline"
+          onPress={() => router.push('/offices')}
+        />
       </View>
 
       {mode === 'explorer' ? (
