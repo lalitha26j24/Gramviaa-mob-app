@@ -1,7 +1,8 @@
 import { IconName } from '@/components/AppButton';
 import { InformationSourceType } from '@/types';
 
-export type DashboardRoute = '/services' | '/assistant' | '/report' | '/activity' | '/profile';
+export type DashboardRoute =
+  '/services' | '/assistant' | '/report' | '/activity' | '/profile' | '/readiness';
 
 export interface RecentGuideVisit {
   guideId: string;

@@ -92,10 +92,10 @@ export function HomeScreen() {
     {
       id: 'doc-readiness',
       title: 'Document Readiness',
-      description: 'Check required documents before visiting an office or TN e-Sevai centre.',
+      description: 'Check required & missing documents and get your preparation score.',
       icon: 'clipboard-outline' as const,
-      route: '/services' as const,
-      subtitle: 'Reviewed document guides',
+      route: '/readiness' as const,
+      subtitle: 'Smart Document Readiness Finder',
     },
     {
       id: 'report-issue',
@@ -288,7 +288,7 @@ export function HomeScreen() {
         title="Saved Checklist"
         subtitle="Interactive on-device document readiness tracker"
       />
-      <ChecklistShortcutCard onOpenServices={() => router.push('/services')} />
+      <ChecklistShortcutCard onOpenServices={() => router.push('/readiness')} />
 
       {/* 11. Latest Verified Announcements */}
       <SectionHeader

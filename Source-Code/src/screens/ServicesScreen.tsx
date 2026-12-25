@@ -115,6 +115,13 @@ export function ServicesScreen() {
           variant={mode === 'panchayat' ? 'primary' : 'outline'}
           onPress={() => setMode('panchayat')}
         />
+        <AppButton
+          label="Readiness Finder"
+          leftIcon="checkbox-outline"
+          size="sm"
+          variant="outline"
+          onPress={() => router.push('/readiness')}
+        />
       </View>
 
       {mode === 'explorer' ? (

@@ -1,4 +1,5 @@
 export { AssistantScreen } from '@/screens/AssistantScreen';
+export { DocumentReadinessScreen } from '@/screens/DocumentReadinessScreen';
 export { HomeScreen } from '@/screens/HomeScreen';
 export { InteractiveGuideScreen } from '@/screens/InteractiveGuideScreen';
 export { MyActivityScreen } from '@/screens/MyActivityScreen';

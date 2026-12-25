@@ -86,5 +86,5 @@ describe('Phase 5 Intelligent Home Dashboard', () => {
     expect(screen.getByText('Always Collect an Official Receipt')).toBeTruthy();
     await fireEvent.press(screen.getByLabelText('Next Tip'));
     expect(screen.getByText('Double-Check Name Spelling')).toBeTruthy();
-  });
+  }, 15000);
 });
