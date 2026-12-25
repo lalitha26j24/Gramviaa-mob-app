@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [91d1777] - 2026-12-25 22:35:18 IST
+
+- **Progression**: `e0c14f2` --> `7ef588b` --> `91d1777`
+- **Old Commit Hash**: `e0c14f2`
+- **New Commit Hash**: `91d1777`
+- **Timestamp (IST)**: `2026-12-25 22:35:18 IST`
+- **Commit Message**: `docs(readme): add root GitHub README with required five sections`
+
+### Progression Summary
+Replaced the minimal placeholder in root README.md with a clean GitHub-rendered overview following the exact five requested sections: Application Name & Tagline, App Details & Application ID (com.gramvia.app), Application Features, End Users, and Technical Flow.
+Grounded every package version, theme hex color, permission rule, RBAC guard, and build command directly in the actual repository files.
+
+### Keylogger Report
+The newest file in setup/keylogger/Windows/logs/ is 2026-12-25__22-06-35.log (8 bytes, last written at 22:06:37 IST).
+Because its timestamp predates this documentation prompt and commit (22:34–22:35 IST), it does not record this edit.
+No log contents were copied or fabricated; local .log files remain excluded from Git via .gitignore.
+
+---
+
 ## [e0c14f2] - 2026-12-25 22:26:32 IST
 
 - **Progression**: `34baa60` --> `9b1903c` --> `e0c14f2`
