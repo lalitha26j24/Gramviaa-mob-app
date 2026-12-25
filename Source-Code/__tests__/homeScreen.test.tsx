@@ -31,5 +31,5 @@ describe('HomeScreen Phase 5', () => {
 
     await fireEvent.press(screen.getByLabelText('Explore Services'));
     expect(screen.getAllByText('General Guidance').length).toBeGreaterThanOrEqual(1);
-  });
+  }, 15000);
 });

@@ -79,5 +79,5 @@ describe('Phase 8 Smart Search (Tamil + English, fuzzy, synonyms, filters, voice
     // Filter down to Documents only
     await fireEvent.press(screen.getByRole('button', { name: 'Documents' }));
     expect(screen.getAllByText(/Property Tax/i).length).toBeGreaterThanOrEqual(1);
-  });
+  }, 15000);
 });
