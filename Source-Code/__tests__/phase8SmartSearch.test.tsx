@@ -70,7 +70,7 @@ describe('Phase 8 Smart Search (Tamil + English, fuzzy, synonyms, filters, voice
 
     // Open Voice Search honest panel and choose a Tamil phrase
     await fireEvent.press(screen.getByRole('button', { name: 'Voice Search' }));
-    expect(screen.getByText('Voice Search (English & தமிழ்)')).toBeTruthy();
+    expect(screen.getByText('Voice Search (English / தமிழ் / हिन्दी)')).toBeTruthy();
     await fireEvent.press(screen.getByRole('button', { name: '“வீட்டு வரி”' }));
 
     expect(screen.getAllByText(/Property Tax/).length).toBeGreaterThanOrEqual(1);

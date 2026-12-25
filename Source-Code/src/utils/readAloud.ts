@@ -1,5 +1,7 @@
 import * as Speech from 'expo-speech';
 
+import { getSpeechLocale } from '@/i18n/translations';
+import { SupportedLanguageCode } from '@/types';
 import { InteractiveGuide } from '@/types/interactiveGuides';
 
 export function buildGuideNarrationText(guide: InteractiveGuide): string {
@@ -16,13 +18,22 @@ export function buildGuideNarrationText(guide: InteractiveGuide): string {
 
 export function startReadAloud(
   text: string,
-  options?: { language?: string; onDone?: () => void; onError?: () => void },
+  options?: {
+    language?: SupportedLanguageCode | string;
+    rate?: number;
+    onDone?: () => void;
+    onError?: () => void;
+  },
 ): void {
+  const rawLang = options?.language ?? 'en';
+  const resolvedLocale =
+    rawLang === 'en' || rawLang === 'ta' || rawLang === 'hi' ? getSpeechLocale(rawLang) : rawLang;
+
   try {
     Speech.stop();
     Speech.speak(text, {
-      language: options?.language ?? 'en-IN',
-      rate: 0.95,
+      language: resolvedLocale,
+      rate: options?.rate ?? 0.95,
       onDone: options?.onDone,
       onStopped: options?.onDone,
       onError: options?.onError,

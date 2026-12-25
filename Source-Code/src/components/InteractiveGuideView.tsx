@@ -3,6 +3,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { AppButton, AppCard, AppText, InfoCallout, SectionHeader, StatusBadge } from '@/components';
 import { INTERACTIVE_GUIDES } from '@/data/interactiveGuides';
+import { useApp } from '@/store/AppContext';
 import { InteractiveGuide } from '@/types/interactiveGuides';
 import { openExternalUrl } from '@/utils/links';
 import { buildGuideNarrationText, startReadAloud, stopReadAloud } from '@/utils/readAloud';
@@ -13,8 +14,10 @@ export interface InteractiveGuideViewProps {
 }
 
 export function InteractiveGuideView({ guide, onSelectRelatedGuide }: InteractiveGuideViewProps) {
+  const { language } = useApp();
   const [stepIndex, setStepIndex] = useState(0);
   const [isSpeaking, setIsSpeaking] = useState(false);
+  const [speechRate, setSpeechRate] = useState<0.8 | 0.95 | 1.15>(0.95);
   const [speechNotice, setSpeechNotice] = useState('');
 
   useEffect(() => {
@@ -40,8 +43,10 @@ export function InteractiveGuideView({ guide, onSelectRelatedGuide }: Interactiv
     }
 
     setIsSpeaking(true);
-    setSpeechNotice('Reading guide summary aloud...');
+    setSpeechNotice(`Reading guide summary aloud (${speechRate}x)...`);
     startReadAloud(buildGuideNarrationText(guide), {
+      language,
+      rate: speechRate,
       onDone: () => {
         setIsSpeaking(false);
         setSpeechNotice('');
@@ -71,6 +76,24 @@ export function InteractiveGuideView({ guide, onSelectRelatedGuide }: Interactiv
             size="sm"
             leftIcon={isSpeaking ? 'stop-circle-outline' : 'volume-high-outline'}
             onPress={handleToggleSpeech}
+          />
+          <AppButton
+            label="Slow"
+            variant={speechRate === 0.8 ? 'primary' : 'outline'}
+            size="sm"
+            onPress={() => setSpeechRate(0.8)}
+          />
+          <AppButton
+            label="Normal"
+            variant={speechRate === 0.95 ? 'primary' : 'outline'}
+            size="sm"
+            onPress={() => setSpeechRate(0.95)}
+          />
+          <AppButton
+            label="Fast"
+            variant={speechRate === 1.15 ? 'primary' : 'outline'}
+            size="sm"
+            onPress={() => setSpeechRate(1.15)}
           />
         </View>
         {speechNotice ? (

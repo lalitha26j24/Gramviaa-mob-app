@@ -280,6 +280,14 @@ export function ProfileScreen() {
       />
 
       <AppButton
+        label="Open Voice & Language Hub"
+        variant="secondary"
+        leftIcon="mic-outline"
+        onPress={() => router.push('/voice-assist')}
+        fullWidth
+      />
+
+      <AppButton
         label={t.profile.replayOnboarding}
         variant="outline"
         leftIcon="refresh-outline"

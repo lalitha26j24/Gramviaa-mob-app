@@ -49,16 +49,16 @@ const MATCH_REASON_LABELS: Record<SearchMatchReason, string> = {
   exact: 'Exact Match',
   synonym: 'Synonym Match',
   typo: 'Similar Spelling',
-  tamil: 'Tamil Match',
+  tamil: 'Regional Match',
 };
 
 const VOICE_PHRASES = [
   { label: '“house ownership”', query: 'house ownership' },
   { label: '“வீட்டு வரி”', query: 'வீட்டு வரி' },
+  { label: '“ग्राम सभा”', query: 'ग्राम सभा' },
   { label: '“drinking water”', query: 'drinking water' },
   { label: '“குடிநீர்”', query: 'குடிநீர்' },
-  { label: '“100 days work”', query: '100 days' },
-  { label: '“கிராம சபை”', query: 'கிராம சபை' },
+  { label: '“मनरेगा”', query: 'मनरेगा' },
 ];
 
 function toDashboardResult(item: SmartSearchResult): UniversalSearchResult & { guideId?: string } {
@@ -105,7 +105,8 @@ export function UniversalSearchBar({ onSelectResult }: UniversalSearchBarProps) 
     setVoiceOpen(true);
     if (isWebVoiceSearchSupported()) {
       setListening(true);
-      setVoiceNotice(`Listening (${language === 'ta' ? 'தமிழ்' : 'English'})...`);
+      const langLabel = language === 'ta' ? 'தமிழ்' : language === 'hi' ? 'हिन्दी' : 'English';
+      setVoiceNotice(`Listening (${langLabel})...`);
       recognitionRef.current = startWebVoiceSearch({
         language,
         onTranscript: (text) => {
@@ -130,14 +131,14 @@ export function UniversalSearchBar({ onSelectResult }: UniversalSearchBarProps) 
     <View style={styles.container}>
       <AppInput
         label="Universal Search"
-        placeholder="Search in English or தமிழ் (services, schemes, docs, offices...)"
+        placeholder="Search in English, தமிழ், or हिन्दी..."
         value={query}
         onChangeText={setQuery}
         leftIcon="search-outline"
         rightIcon={hasQuery ? 'close-circle' : 'mic-outline'}
         rightIconAccessibilityLabel={hasQuery ? 'Clear universal search' : 'Voice search'}
         onRightIconPress={hasQuery ? () => setQuery('') : handleVoicePress}
-        helperText="Supports English & தமிழ், synonyms (house tax / வீட்டு வரி), and typo tolerance."
+        helperText="Supports English, தமிழ் & हिन्दी, synonyms, and typo tolerance."
       />
 
       <View style={styles.row}>
@@ -155,7 +156,7 @@ export function UniversalSearchBar({ onSelectResult }: UniversalSearchBarProps) 
           <InfoCallout
             variant="info"
             icon="mic-outline"
-            title="Voice Search (English & தமிழ்)"
+            title="Voice Search (English / தமிழ் / हिन्दी)"
             message={voiceNotice || 'Tap a spoken phrase below or use your keyboard microphone.'}
           />
           <View style={styles.row}>

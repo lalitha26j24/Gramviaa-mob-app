@@ -1,5 +1,8 @@
 import { Platform } from 'react-native';
 
+import { getSpeechLocale } from '@/i18n/translations';
+import { SupportedLanguageCode } from '@/types';
+
 interface WebSpeechRecognitionEvent {
   results?: {
     [index: number]: {
@@ -39,7 +42,7 @@ export function isWebVoiceSearchSupported(): boolean {
 }
 
 export interface VoiceSearchCallbacks {
-  language: 'en' | 'ta';
+  language: SupportedLanguageCode;
   onTranscript: (text: string) => void;
   onError: (message: string) => void;
   onEnd: () => void;
@@ -57,7 +60,7 @@ export function startWebVoiceSearch(callbacks: VoiceSearchCallbacks): WebSpeechR
 
   try {
     const recognition = new Ctor();
-    recognition.lang = callbacks.language === 'ta' ? 'ta-IN' : 'en-IN';
+    recognition.lang = getSpeechLocale(callbacks.language);
     recognition.interimResults = false;
     recognition.maxAlternatives = 1;
 

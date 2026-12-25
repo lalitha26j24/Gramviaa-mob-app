@@ -7,14 +7,15 @@ export const APP_CONFIG = {
   futureExpansion: 'All Indian states and Union Territories',
   packageId: 'com.gramvia.app',
   version: '1.0.0',
-  phase: 12,
+  phase: 13,
   positioningNotice:
     'Gramvia is a citizen guidance and assistance platform, not a replacement for official government portals.',
 } as const;
 
 export const SUPPORTED_LANGUAGES = [
-  { code: 'en', label: 'English', nativeLabel: 'English' },
-  { code: 'ta', label: 'Tamil', nativeLabel: 'தமிழ்' },
+  { code: 'en', label: 'English', nativeLabel: 'English', locale: 'en-IN' },
+  { code: 'ta', label: 'Tamil', nativeLabel: 'தமிழ்', locale: 'ta-IN' },
+  { code: 'hi', label: 'Hindi', nativeLabel: 'हिन्दी', locale: 'hi-IN' },
 ] as const;
 
 export const CORE_PILLARS = [

@@ -28,6 +28,8 @@ export const SMART_SEARCH_TYPE_LABELS: Record<SmartSearchEntityType | 'all', str
 };
 
 const TAMIL_CHAR_REGEX = /[\u0B80-\u0BFF]/;
+const DEVANAGARI_CHAR_REGEX = /[\u0900-\u097F]/;
+const INDIC_CHAR_REGEX = /[\u0900-\u097F\u0B80-\u0BFF]/;
 
 export function normalizeSearchText(text: string): string {
   return text
@@ -74,7 +76,7 @@ export function levenshteinDistance(a: string, b: string): number {
 
 function isFuzzyTokenMatch(queryToken: string, candidateToken: string): boolean {
   if (queryToken.length < 4 || candidateToken.length < 4) return false;
-  if (TAMIL_CHAR_REGEX.test(queryToken) || TAMIL_CHAR_REGEX.test(candidateToken)) return false;
+  if (INDIC_CHAR_REGEX.test(queryToken) || INDIC_CHAR_REGEX.test(candidateToken)) return false;
   const maxDist = queryToken.length >= 6 ? 2 : 1;
   if (Math.abs(queryToken.length - candidateToken.length) > maxDist) return false;
   return levenshteinDistance(queryToken, candidateToken) <= maxDist;
@@ -264,7 +266,7 @@ export function runSmartSearch(
 
   const filterType = options?.filterType ?? 'all';
   const limit = options?.limit ?? 12;
-  const isTamilQuery = TAMIL_CHAR_REGEX.test(normalizedQuery);
+  const isIndicQuery = INDIC_CHAR_REGEX.test(normalizedQuery);
   const queryTokens = tokenize(normalizedQuery);
   const { expandedPhrases, usedSynonym } = expandWithSynonyms(normalizedQuery);
 
@@ -285,23 +287,23 @@ export function runSmartSearch(
 
     if (titleNorm.includes(normalizedQuery)) {
       score += 100;
-      matchedVia = isTamilQuery ? 'tamil' : 'exact';
+      matchedVia = isIndicQuery ? 'tamil' : 'exact';
     } else if (haystack.includes(normalizedQuery)) {
       score += 65;
-      matchedVia = isTamilQuery ? 'tamil' : 'exact';
+      matchedVia = isIndicQuery ? 'tamil' : 'exact';
     }
 
-    // Synonym phrase matching (English <-> Tamil <-> colloquial)
+    // Synonym phrase matching (English <-> Tamil <-> Hindi <-> colloquial)
     if (score === 0 && usedSynonym) {
       for (const phrase of expandedPhrases) {
         if (titleNorm.includes(phrase)) {
           score += 78;
-          matchedVia = isTamilQuery ? 'tamil' : 'synonym';
+          matchedVia = isIndicQuery ? 'tamil' : 'synonym';
           break;
         }
         if (haystack.includes(phrase)) {
           score += 52;
-          matchedVia = isTamilQuery ? 'tamil' : 'synonym';
+          matchedVia = isIndicQuery ? 'tamil' : 'synonym';
           break;
         }
       }
@@ -350,7 +352,7 @@ export function runSmartSearch(
 
 export function getSearchSuggestions(
   rawQuery: string,
-  preferredLanguage: 'en' | 'ta' = 'en',
+  preferredLanguage: 'en' | 'ta' | 'hi' = 'en',
 ): SearchSuggestion[] {
   const normalized = normalizeSearchText(rawQuery);
   if (!normalized) {
@@ -374,6 +376,10 @@ export function getSearchSuggestions(
     id: `auto-${r.id}`,
     label: r.title,
     query: r.title,
-    language: TAMIL_CHAR_REGEX.test(r.title) ? 'ta' : 'en',
+    language: TAMIL_CHAR_REGEX.test(r.title)
+      ? 'ta'
+      : DEVANAGARI_CHAR_REGEX.test(r.title)
+        ? 'hi'
+        : 'en',
   }));
 }

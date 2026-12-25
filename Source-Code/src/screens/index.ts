@@ -9,3 +9,4 @@ export { ProfileScreen } from '@/screens/ProfileScreen';
 export { ReportIssuesScreen } from '@/screens/ReportIssuesScreen';
 export { SchemeFinderScreen } from '@/screens/SchemeFinderScreen';
 export { ServicesScreen } from '@/screens/ServicesScreen';
+export { VoiceAssistanceScreen } from '@/screens/VoiceAssistanceScreen';

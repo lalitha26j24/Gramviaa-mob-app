@@ -30,7 +30,7 @@ export interface SearchSuggestion {
   id: string;
   label: string;
   query: string;
-  language: 'en' | 'ta';
+  language: 'en' | 'ta' | 'hi';
 }
 
 export interface SmartSearchOptions {

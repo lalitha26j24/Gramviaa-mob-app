@@ -1,4 +1,4 @@
-export type SupportedLanguageCode = 'en' | 'ta';
+export type SupportedLanguageCode = 'en' | 'ta' | 'hi';
 
 export type InformationSourceType = 'official' | 'guidance';
 

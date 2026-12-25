@@ -9,7 +9,8 @@ export type DashboardRoute =
   | '/profile'
   | '/readiness'
   | '/prepare'
-  | '/schemes';
+  | '/schemes'
+  | '/voice-assist';
 
 export interface RecentGuideVisit {
   guideId: string;

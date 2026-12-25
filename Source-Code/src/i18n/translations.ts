@@ -159,7 +159,71 @@ export const TRANSLATIONS: Record<SupportedLanguageCode, TranslationBundle> = {
       replayOnboarding: 'அறிமுகத்தை மீண்டும் பார்க்க',
     },
   },
+  hi: {
+    nav: {
+      home: 'होम',
+      services: 'सेवाएँ',
+      assistant: 'AI मदद',
+      report: 'शिकायत',
+      activity: 'गतिविधि',
+      profile: 'प्रोफ़ाइल',
+    },
+    common: {
+      guestMode: 'अतिथि प्रवेश',
+      registeredLocal: 'स्थानीय प्रोफ़ाइल',
+      familyBannerPrefix: 'परिवार सहायता मोड सक्रिय है',
+      officialPortalNote:
+        'Gramvia एक नागरिक मार्गदर्शन मंच है, यह आधिकारिक सरकारी पोर्टलों का विकल्प नहीं है।',
+      continueAsGuest: 'अतिथि के रूप में जारी रखें',
+      next: 'आगे',
+      back: 'पीछे',
+      finish: 'शुरू करें',
+      save: 'सहेजें',
+    },
+    home: {
+      welcome: 'आपका गाँव। आपके अधिकार। आपका डिजिटल मार्गदर्शक।',
+      quickAccess: 'त्वरित नागरिक सेवाएँ',
+      yourLocation: 'चयनित स्थानीय निकाय',
+      servicesCardDesc: 'दस्तावेज़ सूचियाँ और आधिकारिक पोर्टल लिंक देखें।',
+      assistantCardDesc: 'सामान्य पंचायत प्रश्नों के लिए ऑफ़लाइन मार्गदर्शन।',
+      reportCardDesc: 'इस डिवाइस पर स्थानीय समस्या का ड्राफ़्ट तैयार करें।',
+      activityCardDesc: 'सहेजे गए ड्राफ़्ट और अपनी सेटिंग्स देखें।',
+    },
+    onboarding: {
+      step1Title: 'Gramvia में आपका स्वागत है',
+      step1Subtitle:
+        'पंचायत सेवाओं, आवश्यक दस्तावेज़ों और ग्राम सभा भागीदारी के लिए सरल मार्गदर्शक — खाता अनिवार्य नहीं।',
+      step2Title: 'भाषा और पठनीयता',
+      step2Subtitle: 'अपने और अपने परिवार के लिए सबसे आरामदायक भाषा और टेक्स्ट आकार चुनें।',
+      step3Title: 'अपना स्थान चुनें',
+      step3Subtitle:
+        'अपना राज्य, ज़िला और स्थानीय निकाय चुनें। आप इसे कभी भी बदल सकते हैं या अतिथि के रूप में जारी रख सकते हैं।',
+    },
+    profile: {
+      title: 'प्रोफ़ाइल और सेटिंग्स',
+      subtitle: 'प्राथमिकताएँ, स्थान और परिवार सहायता मोड',
+      languageLabel: 'भाषा',
+      textSizeLabel: 'टेक्स्ट आकार',
+      themeLabel: 'थीम और कंट्रास्ट',
+      locationLabel: 'स्थान',
+      familyModeTitle: 'परिवार सहायता मोड',
+      familyModeDesc: 'माता-पिता या बुजुर्गों की मदद करते समय उपयोगी। स्पष्ट बैनर और बड़ा टेक्स्ट सुझाता है।',
+      replayOnboarding: 'परिचय फिर से देखें',
+    },
+  },
 };
+
+export function getSpeechLocale(language: SupportedLanguageCode): string {
+  switch (language) {
+    case 'ta':
+      return 'ta-IN';
+    case 'hi':
+      return 'hi-IN';
+    case 'en':
+    default:
+      return 'en-IN';
+  }
+}
 
 export function getTranslations(language: SupportedLanguageCode): TranslationBundle {
   return TRANSLATIONS[language];

@@ -10,9 +10,9 @@ describe('Gramvia app configuration & utilities', () => {
     expect(APP_CONFIG.positioningNotice).toContain('not a replacement for official government');
   });
 
-  it('includes English and Tamil language definitions', () => {
+  it('includes English, Tamil, and Hindi language definitions', () => {
     const codes = SUPPORTED_LANGUAGES.map((lang) => lang.code);
-    expect(codes).toEqual(['en', 'ta']);
+    expect(codes).toEqual(['en', 'ta', 'hi']);
   });
 
   it('defines the four core citizen guidance pillars', () => {

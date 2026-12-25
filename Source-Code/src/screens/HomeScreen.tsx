@@ -113,6 +113,14 @@ export function HomeScreen() {
       route: '/prepare' as const,
       subtitle: 'Application & complaint letter builder',
     },
+    {
+      id: 'voice-assist',
+      title: 'Voice & Language (EN / தமிழ் / हिन्दी)',
+      description: 'Speech-to-Text, Text-to-Speech, voice search, and read-aloud guides.',
+      icon: 'mic-outline' as const,
+      route: '/voice-assist' as const,
+      subtitle: 'Multilingual voice hub',
+    },
   ];
 
   return (

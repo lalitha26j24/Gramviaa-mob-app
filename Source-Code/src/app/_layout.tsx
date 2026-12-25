@@ -37,6 +37,7 @@ function ThemedRoot() {
         <Stack.Screen name="readiness" options={{ headerShown: false }} />
         <Stack.Screen name="prepare" options={{ headerShown: false }} />
         <Stack.Screen name="schemes" options={{ headerShown: false }} />
+        <Stack.Screen name="voice-assist" options={{ headerShown: false }} />
       </Stack>
     </>
   );

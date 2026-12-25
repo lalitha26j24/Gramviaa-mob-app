@@ -119,7 +119,7 @@ export function AppProvider({
         if (typeof parsed.onboardingCompleted === 'boolean') {
           setOnboardingCompleted(parsed.onboardingCompleted);
         }
-        if (parsed.language === 'en' || parsed.language === 'ta') {
+        if (parsed.language === 'en' || parsed.language === 'ta' || parsed.language === 'hi') {
           setLanguageState(parsed.language);
         }
         if (
