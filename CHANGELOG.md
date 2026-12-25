@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [e0c14f2] - 2026-12-25 22:26:32 IST
+
+- **Progression**: `34baa60` --> `9b1903c` --> `e0c14f2`
+- **Old Commit Hash**: `34baa60`
+- **New Commit Hash**: `e0c14f2`
+- **Timestamp (IST)**: `2026-12-25 22:26:32 IST`
+- **Commit Message**: `docs(readme): add final Gramvia README with required five sections`
+
+### Progression Summary
+Replaced the template placeholder in Source-Code/README.md with complete Gramvia project documentation structured around the five required sections: Application Name, Application ID (com.gramvia.app), Application Features, End Users, and Technical Flow (with Mermaid architecture diagram).
+Included verified development, testing (29/29 suites, 107/107 tests), EAS Android APK/AAB build, and optional backend server commands.
+
+### Keylogger Report
+The newest file in setup/keylogger/Windows/logs/ is 2026-12-25__22-06-35.log (8 bytes, last written at 22:06:37 IST).
+Because its timestamp predates the README prompt and commit (22:25–22:26 IST), it does not record this documentation edit.
+No log contents were copied or fabricated; local .log files remain excluded from Git via .gitignore.
+
+---
+
 ## [34baa60] - 2026-12-25 22:17:31 IST
 
 - **Progression**: `4ac6a7f` --> `b4cf908` --> `34baa60`
