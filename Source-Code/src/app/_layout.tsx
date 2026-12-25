@@ -35,6 +35,7 @@ function ThemedRoot() {
         <Stack.Screen name="onboarding" options={{ headerShown: false }} />
         <Stack.Screen name="guides/[id]" options={{ headerShown: false }} />
         <Stack.Screen name="readiness" options={{ headerShown: false }} />
+        <Stack.Screen name="prepare" options={{ headerShown: false }} />
       </Stack>
     </>
   );

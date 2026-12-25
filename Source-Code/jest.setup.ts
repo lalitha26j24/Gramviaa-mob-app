@@ -56,3 +56,13 @@ jest.mock('expo-speech', () => ({
   stop: jest.fn(),
   isSpeakingAsync: jest.fn(async () => false),
 }));
+
+jest.mock('expo-print', () => ({
+  printToFileAsync: jest.fn(async () => ({ uri: 'file:///mock-gramvia-draft.pdf' })),
+  printAsync: jest.fn(async () => undefined),
+}));
+
+jest.mock('expo-sharing', () => ({
+  isAvailableAsync: jest.fn(async () => true),
+  shareAsync: jest.fn(async () => undefined),
+}));

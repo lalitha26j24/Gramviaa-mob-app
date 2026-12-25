@@ -105,6 +105,14 @@ export function HomeScreen() {
       route: '/report' as const,
       subtitle: 'Local issue draft preparation',
     },
+    {
+      id: 'prepare-letter',
+      title: 'Prepare Application / Letter',
+      description: 'Generate editable letters, printable summaries, and PDF exports.',
+      icon: 'create-outline' as const,
+      route: '/prepare' as const,
+      subtitle: 'Application & complaint letter builder',
+    },
   ];
 
   return (

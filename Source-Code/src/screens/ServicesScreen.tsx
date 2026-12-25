@@ -122,6 +122,13 @@ export function ServicesScreen() {
           variant="outline"
           onPress={() => router.push('/readiness')}
         />
+        <AppButton
+          label="Prepare Letter"
+          leftIcon="create-outline"
+          size="sm"
+          variant="outline"
+          onPress={() => router.push('/prepare')}
+        />
       </View>
 
       {mode === 'explorer' ? (

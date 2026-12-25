@@ -1,3 +1,4 @@
+export { ApplicationPreparationScreen } from '@/screens/ApplicationPreparationScreen';
 export { AssistantScreen } from '@/screens/AssistantScreen';
 export { DocumentReadinessScreen } from '@/screens/DocumentReadinessScreen';
 export { HomeScreen } from '@/screens/HomeScreen';

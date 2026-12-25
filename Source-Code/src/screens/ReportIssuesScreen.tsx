@@ -1,3 +1,4 @@
+import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
@@ -18,6 +19,7 @@ import { useApp } from '@/store/AppContext';
 import { IssueCategory } from '@/types';
 
 export function ReportIssuesScreen() {
+  const router = useRouter();
   const { location, addIssueDraft } = useApp();
   const [category, setCategory] = useState<IssueCategory>('drinking_water');
   const [title, setTitle] = useState('');
@@ -126,6 +128,14 @@ export function ReportIssuesScreen() {
       {savedMessage ? (
         <InfoCallout variant="success" title="Draft Saved Locally" message={savedMessage} />
       ) : null}
+
+      <AppButton
+        label="Generate Complaint Letter / PDF"
+        variant="secondary"
+        leftIcon="document-text-outline"
+        onPress={() => router.push('/prepare?type=complaint')}
+        fullWidth
+      />
     </ScreenContainer>
   );
 }
