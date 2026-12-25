@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [5af42fe] - 2026-12-25 20:03:27 IST
+
+- **Progression**: `9a55cee` --> `45f4743` --> `5af42fe`
+- **Old Commit Hash**: `9a55cee`
+- **New Commit Hash**: `5af42fe`
+- **Timestamp (IST)**: `2026-12-25 20:03:27 IST`
+- **Commit Message**: `feat(phase-19): add citizen learning academy with quizzes and portal tutorials`
+
+### Progression Summary
+Added Phase 19 Citizen Learning Academy (/academy) with 9 offline learning modules across Citizen Rights (3), Panchayat Governance (3), and Digital Safety (3) with persisted lesson completion tracking.
+Added step-by-step safe-usage tutorials and verified HTTPS links for all 5 requested portals: UMANG, TN e-Sevai, DigiLocker, MyGov, and CPGRAMS.
+Built a 5-question interactive civic awareness quiz with instant scoring, explanations, and saved best score in AsyncStorage (gramvia_academy_progress_v1).
+Wired links from HomeScreen and ServicesScreen and verified with tsc --noEmit (0 errors), ESLint (0 errors, 0 warnings), Prettier (pass), Expo config (exit 0), and Jest (21/21 suites, 74/74 tests passing).
+
+### Keylogger Report
+The newest file in setup/keylogger/Windows/logs/ is 2026-12-25__19-52-23.log (81 bytes, last written at 19:52:23 IST).
+Because its timestamp predates the Phase 19 prompt (19:55 IST), it does not record the Phase 19 code written in this session.
+No log contents were copied or fabricated; local .log files remain excluded from Git via .gitignore.
+
+---
+
 ## [9a55cee] - 2026-12-25 18:29:11 IST
 
 - **Progression**: `44169c3` --> `3f02a2f` --> `9a55cee`
