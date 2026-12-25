@@ -1,20 +1,25 @@
+import { useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import {
   AppButton,
+  AppCard,
   AppHeader,
   AppInput,
+  AppText,
   EmptyState,
   InfoCallout,
   ScreenContainer,
   SectionHeader,
+  StatusBadge,
 } from '@/components';
 import { FamilyAssistanceBanner } from '@/components/FamilyAssistanceBanner';
 import { GovernmentServiceCard } from '@/components/GovernmentServiceCard';
 import { KnowledgeGuideCard } from '@/components/KnowledgeGuideCard';
 import { SmartJourneyPanel } from '@/components/SmartJourneyPanel';
 import { GOVERNMENT_SERVICES_CATALOG } from '@/data/governmentServices';
+import { INTERACTIVE_GUIDES } from '@/data/interactiveGuides';
 import { PANCHAYAT_KNOWLEDGE_BASE } from '@/data/panchayatKnowledge';
 import { useApp } from '@/store/AppContext';
 import { KnowledgeCategory } from '@/types/knowledge';
@@ -31,7 +36,7 @@ import {
   validateServicesCatalog,
 } from '@/utils/servicesExplorer';
 
-type ServicesMode = 'explorer' | 'journey' | 'panchayat';
+type ServicesMode = 'explorer' | 'journey' | 'interactive' | 'panchayat';
 
 const SERVICE_CATEGORY_FILTERS: (ServiceCategory | 'all')[] = ['all', ...ALL_SERVICE_CATEGORIES];
 
@@ -45,6 +50,7 @@ const KNOWLEDGE_CATEGORY_KEYS: (KnowledgeCategory | 'all')[] = [
 ];
 
 export function ServicesScreen() {
+  const router = useRouter();
   const { location, t, recordGuideVisit, recordLastActivity } = useApp();
   const [mode, setMode] = useState<ServicesMode>('explorer');
 
@@ -94,6 +100,13 @@ export function ServicesScreen() {
           size="sm"
           variant={mode === 'journey' ? 'primary' : 'outline'}
           onPress={() => setMode('journey')}
+        />
+        <AppButton
+          label="Interactive Guides"
+          leftIcon="reader-outline"
+          size="sm"
+          variant={mode === 'interactive' ? 'primary' : 'outline'}
+          onPress={() => setMode('interactive')}
         />
         <AppButton
           label="Panchayat Guides"
@@ -179,6 +192,50 @@ export function ServicesScreen() {
             setMode('explorer');
           }}
         />
+      ) : null}
+
+      {mode === 'interactive' ? (
+        <>
+          <InfoCallout
+            variant="official"
+            icon="volume-high-outline"
+            title="Interactive Step-by-Step Guides"
+            message="Open any guide for real-life scenarios, sample applications, common rejection reasons, interactive walkthroughs, and read-aloud controls."
+          />
+          <SectionHeader
+            title="Detailed Guides"
+            subtitle={`${INTERACTIVE_GUIDES.length} real-world guides available offline`}
+          />
+          <View style={styles.list}>
+            {INTERACTIVE_GUIDES.map((guide) => (
+              <AppCard
+                key={guide.id}
+                variant="elevated"
+                accessibilityLabel={`Open interactive guide: ${guide.title}`}
+                onPress={() => {
+                  recordGuideVisit(guide.id, guide.title);
+                  router.push(`/guides/${guide.id}`);
+                }}
+              >
+                <View style={styles.chipRow}>
+                  <StatusBadge label={guide.category} variant="info" />
+                  <StatusBadge label="Read Aloud" variant="guidance" icon="volume-high-outline" />
+                </View>
+                <AppText variant="h3" color="brand">
+                  {guide.title}
+                </AppText>
+                <AppText variant="body" color="secondary">
+                  {guide.inSimpleWords}
+                </AppText>
+                <AppText variant="caption" color="muted">
+                  {guide.walkthroughSteps.length} walkthrough steps •{' '}
+                  {guide.realLifeScenarios.length} scenario
+                  {guide.realLifeScenarios.length === 1 ? '' : 's'}
+                </AppText>
+              </AppCard>
+            ))}
+          </View>
+        </>
       ) : null}
 
       {mode === 'panchayat' ? (

@@ -50,3 +50,9 @@ jest.mock('expo-router', () => ({
     Screen: () => null,
   }),
 }));
+
+jest.mock('expo-speech', () => ({
+  speak: jest.fn(),
+  stop: jest.fn(),
+  isSpeakingAsync: jest.fn(async () => false),
+}));
