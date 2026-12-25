@@ -365,6 +365,14 @@ export function HomeScreen() {
       <SectionHeader
         title="Village Development Highlights"
         subtitle="Transparent public planning references — no unverified figures"
+        actionLabel="Explore & Gram Sabha"
+        onActionPress={() =>
+          navigateWithTracking(
+            '/development',
+            'Village Development Explorer',
+            'Public plans & Gram Sabha companion',
+          )
+        }
       />
       <View style={styles.list}>
         {VILLAGE_DEVELOPMENT_HIGHLIGHTS.map((item) => (

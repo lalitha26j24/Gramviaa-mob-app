@@ -150,6 +150,13 @@ export function ServicesScreen() {
           variant="outline"
           onPress={() => router.push('/offices')}
         />
+        <AppButton
+          label="Village Dev"
+          leftIcon="leaf-outline"
+          size="sm"
+          variant="outline"
+          onPress={() => router.push('/development')}
+        />
       </View>
 
       {mode === 'explorer' ? (

@@ -11,4 +11,5 @@ export { ProfileScreen } from '@/screens/ProfileScreen';
 export { ReportIssuesScreen } from '@/screens/ReportIssuesScreen';
 export { SchemeFinderScreen } from '@/screens/SchemeFinderScreen';
 export { ServicesScreen } from '@/screens/ServicesScreen';
+export { VillageDevelopmentScreen } from '@/screens/VillageDevelopmentScreen';
 export { VoiceAssistanceScreen } from '@/screens/VoiceAssistanceScreen';
