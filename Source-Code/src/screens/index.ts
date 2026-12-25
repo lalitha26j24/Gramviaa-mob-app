@@ -1,3 +1,4 @@
+export { AccessibilityPerformanceScreen } from '@/screens/AccessibilityPerformanceScreen';
 export { ApplicationPreparationScreen } from '@/screens/ApplicationPreparationScreen';
 export { AssistantScreen } from '@/screens/AssistantScreen';
 export { DocumentReadinessScreen } from '@/screens/DocumentReadinessScreen';

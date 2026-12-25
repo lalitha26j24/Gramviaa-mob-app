@@ -147,6 +147,14 @@ export function HomeScreen() {
       route: '/offline-family' as const,
       subtitle: 'Offline vault & family profiles',
     },
+    {
+      id: 'accessibility-perf',
+      title: 'Accessibility & Performance',
+      description: 'TalkBack hints, WCAG contrast check, large text, low-end mode & data saver.',
+      icon: 'accessibility-outline' as const,
+      route: '/accessibility' as const,
+      subtitle: 'Accessibility & low-end optimization',
+    },
   ];
 
   return (

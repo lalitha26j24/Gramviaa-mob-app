@@ -43,6 +43,7 @@ function ThemedRoot() {
         <Stack.Screen name="development" options={{ headerShown: false }} />
         <Stack.Screen name="academy" options={{ headerShown: false }} />
         <Stack.Screen name="offline-family" options={{ headerShown: false }} />
+        <Stack.Screen name="accessibility" options={{ headerShown: false }} />
       </Stack>
     </>
   );

@@ -288,6 +288,14 @@ export function ProfileScreen() {
       />
 
       <AppButton
+        label="Open Accessibility & Performance"
+        variant="secondary"
+        leftIcon="accessibility-outline"
+        onPress={() => router.push('/accessibility')}
+        fullWidth
+      />
+
+      <AppButton
         label="Open Voice & Language Hub"
         variant="secondary"
         leftIcon="mic-outline"
