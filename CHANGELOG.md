@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [66629e7] - 2026-12-25 18:13:24 IST
+
+- **Progression**: `16fc45a` --> `313be27` --> `66629e7`
+- **Old Commit Hash**: `16fc45a`
+- **New Commit Hash**: `66629e7`
+- **Timestamp (IST)**: `2026-12-25 18:13:24 IST`
+- **Commit Message**: `feat(phase-16): add application tracking, reminders, status timelines, and activity history`
+
+### Progression Summary
+Added Phase 16 Application Tracking inside MyActivityScreen with three organized tabs: Issue Drafts, Tracking (ApplicationTrackerPanel), and unified Personal Activity History.
+Implemented follow-up dates, Overdue/Due Soon/Upcoming reminder evaluation, optional local device alert scheduling via expo-notifications, and chronological per-record status timelines persisted in AsyncStorage.
+Clearly distinguishes local user-logged records ("Local Record — Not Official Sync") from verified official portal statuses, with direct links to official Tamil Nadu portals.
+Verified with tsc --noEmit (0 errors), ESLint (0 errors, 0 warnings), Prettier (pass), Expo config (exit 0), and Jest (18/18 suites, 64/64 tests passing).
+
+### Keylogger Report
+The newest file in setup/keylogger/Windows/logs/ is 2026-12-25__18-08-15.log (69 bytes, last written at 18:08:16 IST).
+The earlier log 2026-12-25__17-02-07.log (3,106 bytes) was last updated at 17:58:37 IST during the session window.
+No log contents were copied or fabricated; local .log files remain excluded from Git via .gitignore.
+
+---
+
 ## [16fc45a] - 2026-12-25 18:03:10 IST
 
 - **Progression**: `fb01113` --> `9c034db` --> `16fc45a`
