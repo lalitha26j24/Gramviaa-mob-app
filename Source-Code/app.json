@@ -45,7 +45,15 @@
           "resizeMode": "cover",
           "backgroundColor": "#14532D"
         }
-      ]
+      ],
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Gramvia requests camera access only when you choose to scan a civic document.",
+          "photosPermission": "Gramvia requests photo access only when you choose to import a document image."
+        }
+      ],
+      "expo-secure-store"
     ],
     "experiments": {
       "typedRoutes": true

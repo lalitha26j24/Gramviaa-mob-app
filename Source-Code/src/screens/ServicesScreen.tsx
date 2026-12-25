@@ -136,6 +136,13 @@ export function ServicesScreen() {
           variant="outline"
           onPress={() => router.push('/schemes')}
         />
+        <AppButton
+          label="Scan Docs"
+          leftIcon="scan-outline"
+          size="sm"
+          variant="outline"
+          onPress={() => router.push('/scanner')}
+        />
       </View>
 
       {mode === 'explorer' ? (

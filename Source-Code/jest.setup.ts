@@ -66,3 +66,30 @@ jest.mock('expo-sharing', () => ({
   isAvailableAsync: jest.fn(async () => true),
   shareAsync: jest.fn(async () => undefined),
 }));
+
+jest.mock('expo-image-picker', () => ({
+  requestCameraPermissionsAsync: jest.fn(async () => ({ granted: true })),
+  requestMediaLibraryPermissionsAsync: jest.fn(async () => ({ granted: true })),
+  launchCameraAsync: jest.fn(async () => ({
+    canceled: false,
+    assets: [{ uri: 'file:///mock-scan.jpg' }],
+  })),
+  launchImageLibraryAsync: jest.fn(async () => ({
+    canceled: false,
+    assets: [{ uri: 'file:///mock-gallery.jpg' }],
+  })),
+}));
+
+jest.mock('expo-secure-store', () => {
+  const vault = new Map<string, string>();
+  return {
+    isAvailableAsync: jest.fn(async () => true),
+    getItemAsync: jest.fn(async (key: string) => vault.get(key) ?? null),
+    setItemAsync: jest.fn(async (key: string, value: string) => {
+      vault.set(key, value);
+    }),
+    deleteItemAsync: jest.fn(async (key: string) => {
+      vault.delete(key);
+    }),
+  };
+});

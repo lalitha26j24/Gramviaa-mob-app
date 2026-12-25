@@ -121,6 +121,14 @@ export function HomeScreen() {
       route: '/voice-assist' as const,
       subtitle: 'Multilingual voice hub',
     },
+    {
+      id: 'doc-scanner',
+      title: 'Smart Document Scanner',
+      description: 'Scan, classify, preview, and organize civic documents safely.',
+      icon: 'scan-outline' as const,
+      route: '/scanner' as const,
+      subtitle: 'Document scanner & organizer',
+    },
   ];
 
   return (
