@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [34baa60] - 2026-12-25 22:17:31 IST
+
+- **Progression**: `4ac6a7f` --> `b4cf908` --> `34baa60`
+- **Old Commit Hash**: `4ac6a7f`
+- **New Commit Hash**: `34baa60`
+- **Timestamp (IST)**: `2026-12-25 22:17:31 IST`
+- **Commit Message**: `feat(phase-25): finalize release with duplicate detection, recommendations, feedback, and eas config`
+
+### Progression Summary
+Completed Phase 25 Final Release by integrating private on-device duplicate complaint detection (duplicateComplaintDetector.ts in ReportIssuesScreen), personalized SmartRecommendationsCard (recommendations.ts in HomeScreen), and citizen-facing CitizenFeedbackCard (ProfileScreen feeding the local Admin feedback queue).
+Added production EAS build configuration (eas.json with development, preview APK, and production AAB profiles), bumped APP_CONFIG.phase to 25, and documented release and APK build instructions honestly in docs/PHASE_25_FINAL_RELEASE.md (no APK binary fabricated because eas-cli, ANDROID_HOME, and Gradle are not configured locally).
+Verified with tsc --noEmit (0 errors), ESLint (0 errors, 0 warnings), Prettier (pass), Expo config (exit 0), and Jest (29/29 suites, 107/107 tests passing).
+
+### Keylogger Report
+The newest file in setup/keylogger/Windows/logs/ is 2026-12-25__22-06-35.log (8 bytes, last written at 22:06:37 IST).
+Because its timestamp predates the Phase 25 prompt and edits (22:10–22:17 IST), it does not record the Phase 25 code written in this session.
+No log contents were copied or fabricated; local .log files remain excluded from Git via .gitignore.
+
+---
+
 ## [4ac6a7f] - 2026-12-25 22:03:30 IST
 
 - **Progression**: `878640c` --> `0dc2dcd` --> `4ac6a7f`
